@@ -16,41 +16,39 @@
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#030620">
-<link rel="stylesheet" href="/assets/styles.css?v=19">
-<link rel="stylesheet" href="/assets/site-tools.css?v=1">
-<script src="/assets/page-rail.js?v=1" defer></script>
-<script src="/assets/roman-interact.js?v=3" defer></script>
+<meta name="theme-color" content="#1b3b6f">
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=20">
+<script src="/assets/site.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap rail-header">
-    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span><small>AI consulting</small></a>
-    <nav class="site" aria-label="Primary navigation">
-        <a href="/services">Services</a>
-        <a href="/work">Work</a>
-        <a href="/pricing">Engagements</a>
-        <a href="/security">Security</a>
-        <a class="btn-nav-app" href="/contact">Book a call &rarr;</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span><span class="brand-sub">/ ai consulting</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/services">./services</a>
+        <a href="/work">./work</a>
+        <a href="/pricing">./engagements</a>
+        <a href="/security">./security</a>
+      <a class="nav-cta" href="/contact">Book a call <span aria-hidden="true">&nearr;</span></a>
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="page-hero" aria-labelledby="terms-of-service">
-  <div class="wrap page-hero-grid">
-    <div class="page-hero-copy">
-    <p class="page-kicker">Trust / Terms of Service</p>
+  <div class="wrap">
+    <p class="kicker">Trust / Terms of Service</p>
     <h1 id="terms-of-service">Terms of Service</h1>
     <p class="lede">Effective date: September 22, 2026</p>
-    </div>
   </div>
 </section>
-<div class="wrap doc doc-body has-rail">
-<nav class="page-rail numbered" aria-label="On this page"><p class="rail-label">Contents</p><ol><li><a href="#0-read-this-first">0. Read this first</a></li><li><a href="#current-business-scope">Current business scope</a></li><li><a href="#1-definitions">1. Definitions</a></li><li><a href="#2-engaging-us">2. Engaging us</a></li><li><a href="#3-scope-change-control-and-acceptance">3. Scope, change control and acceptance</a></li><li><a href="#4-fees-invoicing-and-late-payment">4. Fees, invoicing and late payment</a></li><li><a href="#5-acceptable-use">5. Acceptable use</a></li><li><a href="#6-customer-materials">6. Customer Materials</a></li><li><a href="#7-ai-output-read-this-section-carefully">7. AI output — read this section carefully</a></li><li><a href="#8-third-party-services">8. Third-party services</a></li><li><a href="#9-intellectual-property">9. Intellectual property</a></li><li><a href="#10-feedback">10. Feedback</a></li><li><a href="#11-confidentiality">11. Confidentiality</a></li><li><a href="#12-warranties-and-disclaimers">12. Warranties and disclaimers</a></li><li><a href="#13-indemnities-and-liability">13. Indemnities and liability</a></li><li><a href="#14-suspension">14. Suspension</a></li><li><a href="#15-term-termination-and-what-happens-to-your-material">15. Term, termination and what happens to your material</a></li><li><a href="#16-governing-law-venue-and-dispute-resolution">16. Governing law, venue and dispute resolution</a></li><li><a href="#17-general">17. General</a></li></ol></nav>
-<div class="doc-main legal">
-
-<h2 id="0-read-this-first">0. Read this first</h2>
+<div class="wrap doc">
+  <nav class="rail" aria-label="On this page"><p>Contents</p><ol><li><a href="#0-read-this-first">0. Read this first</a></li><li><a href="#current-business-scope">Current business scope</a></li><li><a href="#1-definitions">1. Definitions</a></li><li><a href="#2-engaging-us">2. Engaging us</a></li><li><a href="#3-scope-change-control-and-acceptance">3. Scope, change control and acceptance</a></li><li><a href="#4-fees-invoicing-and-late-payment">4. Fees, invoicing and late payment</a></li><li><a href="#5-acceptable-use">5. Acceptable use</a></li><li><a href="#6-customer-materials">6. Customer Materials</a></li><li><a href="#7-ai-output-read-this-section-carefully">7. AI output — read this section carefully</a></li><li><a href="#8-third-party-services">8. Third-party services</a></li><li><a href="#9-intellectual-property">9. Intellectual property</a></li><li><a href="#10-feedback">10. Feedback</a></li><li><a href="#11-confidentiality">11. Confidentiality</a></li><li><a href="#12-warranties-and-disclaimers">12. Warranties and disclaimers</a></li><li><a href="#13-indemnities-and-liability">13. Indemnities and liability</a></li><li><a href="#14-suspension">14. Suspension</a></li><li><a href="#15-term-termination-and-what-happens-to-your-material">15. Term, termination and what happens to your material</a></li><li><a href="#16-governing-law-venue-and-dispute-resolution">16. Governing law, venue and dispute resolution</a></li><li><a href="#17-general">17. General</a></li></ol></nav>
+<div class="prose legal-body">
+  
+  <h2 id="0-read-this-first">0. Read this first</h2>
 <p>These Terms of Service (the "Terms") are a contract between Seros, LLC ("Seros", "we",
 "us") and the business that engages us or uses this website ("Customer", "you"). By signing
 a Statement of Work, instructing us to begin work, or using this website, you agree to them.
@@ -421,14 +419,17 @@ give notice on the Site or by email at least 30 days before it
 takes effect. A change does not apply to an engagement under a SOW signed before the change
 takes effect, unless the change is required by law. Continuing to use the Site after the
 effective date means you accept the change.</p>
-</div>
+  </div>
 </div>
 </main>
-<footer class="site"><div class="wrap footer-grid">
-  <div><a class="brand foot-brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span></a><p class="foot-blurb">AI and agentic consulting for businesses.</p></div>
-  <div><p class="footer-label">Company</p><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/contact">Contact</a></div>
-  <div><p class="footer-label">Trust</p><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
-  <div><p class="footer-label">Legal</p><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
-</div><div class="wrap fineprint">&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</div></footer>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="col"><a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span></a><p class="foot-blurb">AI and agentic consulting.<br>Practical systems. Human control.</p></div>
+    <div class="col"><span class="foot-label">## Company</span><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/toolkit">Business toolkit</a><a href="/contact">Contact</a></div>
+    <div class="col"><span class="foot-label">## Trust</span><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
+    <div class="col"><span class="foot-label">## Legal</span><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <div class="wrap foot-fine"><span>&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</span><span><a href="/.well-known/security.txt">security.txt</a></span></div>
+</footer>
 </body>
 </html>

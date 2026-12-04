@@ -16,41 +16,39 @@
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#030620">
-<link rel="stylesheet" href="/assets/styles.css?v=19">
-<link rel="stylesheet" href="/assets/site-tools.css?v=1">
-<script src="/assets/page-rail.js?v=1" defer></script>
-<script src="/assets/roman-interact.js?v=3" defer></script>
+<meta name="theme-color" content="#1b3b6f">
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=20">
+<script src="/assets/site.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap rail-header">
-    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span><small>AI consulting</small></a>
-    <nav class="site" aria-label="Primary navigation">
-        <a href="/services">Services</a>
-        <a href="/work">Work</a>
-        <a href="/pricing">Engagements</a>
-        <a href="/security">Security</a>
-        <a class="btn-nav-app" href="/contact">Book a call &rarr;</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span><span class="brand-sub">/ ai consulting</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/services">./services</a>
+        <a href="/work">./work</a>
+        <a href="/pricing">./engagements</a>
+        <a href="/security">./security</a>
+      <a class="nav-cta" href="/contact">Book a call <span aria-hidden="true">&nearr;</span></a>
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="page-hero" aria-labelledby="subprocessors">
-  <div class="wrap page-hero-grid">
-    <div class="page-hero-copy">
-    <p class="page-kicker">Trust / Subprocessors</p>
+  <div class="wrap">
+    <p class="kicker">Trust / Subprocessors</p>
     <h1 id="subprocessors">Subprocessors</h1>
     <p class="lede">Effective date: September 22, 2026</p>
-    </div>
   </div>
 </section>
-<div class="wrap doc doc-body has-rail">
-<nav class="page-rail numbered" aria-label="On this page"><p class="rail-label">Contents</p><ol><li><a href="#current-subprocessors">Current subprocessors</a></li><li><a href="#affiliates">Affiliates</a></li><li><a href="#how-customers-are-told-about-changes">How customers are told about changes</a></li><li><a href="#change-log">Change log</a></li></ol></nav>
-<div class="doc-main legal">
-
-<p>A subprocessor is a company we use that may process personal data on our behalf. This page
+<div class="wrap doc">
+  <nav class="rail" aria-label="On this page"><p>Contents</p><ol><li><a href="#current-subprocessors">Current subprocessors</a></li><li><a href="#affiliates">Affiliates</a></li><li><a href="#how-customers-are-told-about-changes">How customers are told about changes</a></li><li><a href="#change-log">Change log</a></li></ol></nav>
+<div class="prose legal-body">
+  
+  <p>A subprocessor is a company we use that may process personal data on our behalf. This page
 lists them.</p>
 <p><strong>Seros is a solution development company and does not currently operate a hosted service.</strong>
 Where we build a system for you, it is normally deployed to infrastructure you own and
@@ -174,14 +172,17 @@ notify promptly afterwards. The objection window then runs from the date of that
 </tr>
 </tbody>
 </table></div>
-</div>
+  </div>
 </div>
 </main>
-<footer class="site"><div class="wrap footer-grid">
-  <div><a class="brand foot-brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span></a><p class="foot-blurb">AI and agentic consulting for businesses.</p></div>
-  <div><p class="footer-label">Company</p><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/contact">Contact</a></div>
-  <div><p class="footer-label">Trust</p><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
-  <div><p class="footer-label">Legal</p><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
-</div><div class="wrap fineprint">&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</div></footer>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="col"><a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span></a><p class="foot-blurb">AI and agentic consulting.<br>Practical systems. Human control.</p></div>
+    <div class="col"><span class="foot-label">## Company</span><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/toolkit">Business toolkit</a><a href="/contact">Contact</a></div>
+    <div class="col"><span class="foot-label">## Trust</span><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
+    <div class="col"><span class="foot-label">## Legal</span><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <div class="wrap foot-fine"><span>&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</span><span><a href="/.well-known/security.txt">security.txt</a></span></div>
+</footer>
 </body>
 </html>

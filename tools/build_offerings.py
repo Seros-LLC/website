@@ -59,12 +59,12 @@ def render(rows, groups):
             continue
         lis = ''.join(
             f'<li class="offer" data-offer data-unit="{e(slug(UNIT.get(r["Price unit"], r["Price unit"])))}">'
-            f'<span class="offer-id">{e(r["ID"])}</span><span class="offer-name">{e(r["Offer"])}</span>'
-            f'<span class="offer-unit">{e(UNIT.get(r["Price unit"], r["Price unit"]))}</span></li>'
+            f'<span class="id">{e(r["ID"])}</span><span class="name">{e(r["Offer"])}</span>'
+            f'<span class="unit">{e(UNIT.get(r["Price unit"], r["Price unit"]))}</span></li>'
             for r in items)
         sections.append(
             f'<section class="offer-group" data-group="{e(slug(cat))}" aria-labelledby="g-{e(slug(cat))}">'
-            f'<h2 id="g-{e(slug(cat))}">{e(cat)} <span class="offer-count" data-group-count>{len(items)}</span></h2>'
+            f'<h2 id="g-{e(slug(cat))}">{e(cat)} <span class="count" data-group-count>{len(items)}</span></h2>'
             f'<ul class="offer-list">{lis}</ul></section>')
     return TEMPLATE.format(total=len(rows), filters=filters, sections='\n'.join(sections))
 
@@ -87,53 +87,62 @@ TEMPLATE = '''<!doctype html>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#1b3b6f">
-<link rel="stylesheet" href="/assets/styles.css?v=19">
-<script src="/assets/offerings.js?v=2" defer></script>
-<script src="/assets/roman-interact.js?v=3" defer></script>
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=20">
+<script src="/assets/offerings.js?v=3" defer></script>
+<script src="/assets/site.js?v=1" defer></script>
 </head>
-<body class="marketing-page">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap rail-header">
-    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span><small>AI consulting</small></a>
-    <nav class="site" aria-label="Primary navigation">
-      <a href="/services">Services</a>
-      <a href="/work">Work</a>
-      <a href="/pricing">Engagements</a>
-      <a href="/security">Security</a>
-      <a class="btn-nav-app" href="/contact">Book a call <span aria-hidden="true">&rarr;</span></a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span><span class="brand-sub">/ ai consulting</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/services">./services</a>
+      <a href="/work">./work</a>
+      <a href="/pricing">./engagements</a>
+      <a href="/security">./security</a>
+      <a class="nav-cta" href="/contact">Book a call <span aria-hidden="true">&nearr;</span></a>
     </nav>
   </div>
 </header>
-<main class="offerings" id="main">
+<main id="main">
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="wrap page-hero-grid">
-    <div class="page-hero-copy">
-    <p class="page-kicker">Offerings / The full catalog</p>
+  <div class="wrap">
+    <p class="kicker">Offerings / The full catalog</p>
     <h1 id="page-title">{total} ways we can help.</h1>
-  <p class="lede">Explore 300 potential services, workflows and product concepts, grouped by area. Availability, feasibility and scope are confirmed in a conversation. Product concepts are not necessarily available off the shelf. Professional services are $150 per hour, and fixed-fee builds are quoted after a free discovery call. See <a href="/pricing">engagements</a> for how pricing works.</p>
-    </div>
+    <p class="lede">Explore 300 potential services, workflows and product concepts, grouped by area. Availability, feasibility and scope are confirmed in a conversation. Product concepts are not necessarily available off the shelf. Professional services are $150 per hour, and fixed-fee builds are quoted after a free discovery call. See <a href="/pricing">engagements</a> for how pricing works.</p>
   </div>
 </section>
-<div class="wrap doc doc-body">
+<div class="wrap doc no-rail">
   <div class="offer-controls" role="search" hidden data-offer-controls>
-    <div class="tool-field"><label for="offer-search">Search offerings</label><input id="offer-search" type="search" autocomplete="off" placeholder="Try: invoices, intake, dental, CRM"></div>
-    <div class="tool-field"><label for="offer-area">Area</label><select id="offer-area"><option value="">All areas</option>{filters}</select></div>
-    <div class="tool-field"><label for="offer-type">Engagement type</label><select id="offer-type"><option value="">All types</option><option value="fixed-scope-project">Fixed-scope project</option><option value="monthly-engagement">Monthly engagement</option><option value="subscription-product">Subscription product</option><option value="one-time-product">One-time product</option></select></div>
-    <button class="btn primary" type="button" data-offer-clear>Clear filters</button>
+    <div class="field"><label for="offer-search">Search offerings</label><input id="offer-search" type="search" autocomplete="off" placeholder="Try: invoices, intake, dental, CRM (press /)"></div>
+    <div class="field"><label for="offer-area">Area</label><select id="offer-area"><option value="">All areas</option>{filters}</select></div>
+    <button class="btn" type="button" data-offer-clear>Clear filters</button>
+  </div>
+  <div class="type-chips" hidden data-offer-enhance role="group" aria-label="Engagement type">
+    <button class="chip" type="button" data-type-chip="" aria-pressed="true">All types</button>
+    <button class="chip" type="button" data-type-chip="fixed-scope-project" aria-pressed="false">Fixed-scope project</button>
+    <button class="chip" type="button" data-type-chip="monthly-engagement" aria-pressed="false">Monthly engagement</button>
+    <button class="chip" type="button" data-type-chip="subscription-product" aria-pressed="false">Subscription product</button>
+    <button class="chip" type="button" data-type-chip="one-time-product" aria-pressed="false">One-time product</button>
   </div>
   <p class="offer-status" aria-live="polite" data-offer-status>Showing all {total} offerings.</p>
   {sections}
-  <p class="offer-empty" hidden data-offer-empty>No offerings match. Try a broader word, or <a href="/contact">describe the problem</a> and we will tell you plainly whether we can help.</p>
-  <aside class="tool-invitation"><span class="inscription" aria-hidden="true">[ CCC ]</span><div><h2>Not sure which one fits?</h2><p>Most engagements start with one process and one clear outcome. Tell us what is taking too much work and we will point you to the right starting place.</p></div><a class="btn primary" href="/contact">Book a free discovery call <span aria-hidden="true">&nearr;</span></a></aside>
+  <p class="empty" hidden data-offer-empty>No offerings match. Try a broader word, or <a href="/contact">describe the problem</a> and we will tell you plainly whether we can help.</p>
+  <aside class="band"><div><span class="inscr" aria-hidden="true">[ CCC ]</span><h3>Not sure which one fits?</h3><p>Most engagements start with one process and one clear outcome. Tell us what is taking too much work and we will point you to the right starting place.</p></div><a class="btn" href="/contact">Book a free discovery call <span aria-hidden="true">&nearr;</span></a></aside>
 </div>
 </main>
-<footer class="site"><div class="wrap footer-grid">
-  <div><a class="brand foot-brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span></a><p class="foot-blurb">AI and agentic consulting for businesses.</p></div>
-  <div><p class="footer-label">Company</p><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/toolkit">Business toolkit</a><a href="/contact">Contact</a></div>
-  <div><p class="footer-label">Trust</p><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a></div>
-  <div><p class="footer-label">Legal</p><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/cookies">Cookies</a></div>
-</div><div class="wrap fineprint">&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</div></footer>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="col"><a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span></a><p class="foot-blurb">AI and agentic consulting.<br>Practical systems. Human control.</p></div>
+    <div class="col"><span class="foot-label">## Company</span><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/toolkit">Business toolkit</a><a href="/contact">Contact</a></div>
+    <div class="col"><span class="foot-label">## Trust</span><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
+    <div class="col"><span class="foot-label">## Legal</span><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <div class="wrap foot-fine"><span>&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</span><span><a href="/.well-known/security.txt">security.txt</a></span></div>
+</footer>
 </body>
 </html>
 '''

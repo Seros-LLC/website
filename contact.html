@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact — Seros, LLC</title>
-<meta name="description" content="Book a free discovery call with Seros, LLC. Tell us the work you want AI to help with, who it affects, and what a fix would be worth; we reply with whether AI is the right answer.">
+<meta name="description" content="Book a free discovery call with Seros, LLC. Tell us the work you want AI help with, who it affects, and what a fix would be worth; we reply with whether AI is the right answer.">
 <link rel="canonical" href="https://seros.dev/contact">
 <meta property="og:title" content="Contact — Seros, LLC">
 <meta property="og:description" content="Tell us what is slowing the business down.">
@@ -16,129 +16,135 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#1b3b6f">
-<link rel="stylesheet" href="/assets/styles.css?v=19">
-<link rel="stylesheet" href="/assets/contact-form.css?v=1">
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=20">
+<script src="/assets/site.js?v=1" defer></script>
 <script src="/assets/contact-form.js?v=1" defer></script>
-<script src="/assets/page-rail.js?v=1" defer></script>
-<script src="/assets/roman-interact.js?v=3" defer></script>
 </head>
-<body class="marketing-page">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap rail-header">
-    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span><small>AI consulting</small></a>
-    <nav class="site" aria-label="Primary navigation">
-      <a href="/services">Services</a>
-      <a href="/work">Work</a>
-      <a href="/pricing">Engagements</a>
-      <a href="/security">Security</a>
-      <a class="btn-nav-app" href="/contact" aria-current="page">Book a call <span aria-hidden="true">&rarr;</span></a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span><span class="brand-sub">/ ai consulting</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/services">./services</a>
+      <a href="/work">./work</a>
+      <a href="/pricing">./engagements</a>
+      <a href="/security">./security</a>
+      <a class="nav-cta" href="/contact" aria-current="page">Book a call <span aria-hidden="true">&nearr;</span></a>
     </nav>
   </div>
 </header>
-
 <main id="main">
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="wrap page-hero-grid">
-    <div class="page-hero-copy">
-    <p class="page-kicker">Contact / Start with the work</p>
+  <div class="wrap">
+    <p class="kicker">Contact / Start the work</p>
     <h1 id="page-title">Tell us where the work gets stuck.</h1>
-    <p class="lede">Send a project enquiry below or book a free discovery call by email. Describe the process you want to improve,
-  the systems involved and what a useful change would look like. You do not need a finished
-  specification or a decision to build.</p>
-    <div class="cta">
-    <a class="btn primary" href="mailto:team@seros.dev?subject=Project%20enquiry">Email team@seros.dev <span aria-hidden="true">&rarr;</span></a>
-  </div>
-    <p class="hero-note">No account needed. Prefer email? Write to <a href="mailto:team@seros.dev">team@seros.dev</a>.</p>
+    <p class="lede">Send a project enquiry below or book a free discovery call by email. Describe the process you want to improve, the systems involved and what a useful change would look like. You do not need a finished specification or a decision to build.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:team@seros.dev?subject=Project%20enquiry">Email team@seros.dev <span aria-hidden="true">&nearr;</span></a>
     </div>
+    <p class="note">No account needed. Prefer email? Write to <a href="mailto:team@seros.dev">team@seros.dev</a>.</p>
   </div>
 </section>
-<div class="wrap doc doc-body has-rail">
-<nav class="page-rail" aria-label="On this page"><p class="rail-label">On this page</p><ol><li><a href="#enquiry-heading">Send an enquiry</a></li><li><a href="#include-heading">A useful first message</a></li><li><a href="#next-heading">What happens next</a></li><li><a href="#other-heading">Other contacts</a></li></ol></nav>
-<div class="doc-main">
-  <section aria-labelledby="enquiry-heading">
-    <h2 id="enquiry-heading">Send a project enquiry</h2>
-    <p>Share a non-confidential outline. We save your enquiry in our private inbox and CRM so we can review and respond. See our <a href="/privacy">privacy notice</a>. Do not include passwords, customer records or sensitive personal information.</p>
-    <form id="contact-form" class="contact-form" action="/api/contact" method="post" aria-describedby="contact-note">
-      <fieldset disabled>
-        <legend class="contact-honeypot">Project enquiry — all fields required</legend>
-        <div class="contact-fields">
-          <div class="contact-field">
-            <label for="contact-name">Your name (required)</label>
-            <input id="contact-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="contact-name-error">
-            <p id="contact-name-error" class="contact-error" hidden></p>
-          </div>
-          <div class="contact-field">
-            <label for="contact-business">Business (required)</label>
-            <input id="contact-business" name="business" autocomplete="organization" required maxlength="160" aria-describedby="contact-business-error">
-            <p id="contact-business-error" class="contact-error" hidden></p>
-          </div>
-          <div class="contact-field contact-field-wide">
-            <label for="contact-email">Email (required)</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="contact-email-error">
-            <p id="contact-email-error" class="contact-error" hidden></p>
-          </div>
-          <div class="contact-field contact-field-wide">
-            <label for="contact-message">What would you like help with? (required)</label>
-            <textarea id="contact-message" name="message" required minlength="10" maxlength="5000" aria-describedby="contact-message-error contact-note"></textarea>
-            <p id="contact-message-error" class="contact-error" hidden></p>
-          </div>
-        </div>
-        <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off" maxlength="200"></div>
-        <p id="contact-note">10–5,000 characters. Submitting asks Seros, LLC to review this enquiry; it does not subscribe you to marketing.</p>
-        <button class="btn primary" type="submit">Submit enquiry</button>
-      </fieldset>
-      <p id="contact-status" class="contact-form-status" role="status" aria-live="polite" tabindex="-1"></p>
-    </form>
-    <noscript><p>The form needs JavaScript. You can always send your enquiry to <a href="mailto:team@seros.dev">team@seros.dev</a>.</p></noscript>
-  </section>
-
-  <section aria-labelledby="include-heading">
-    <h2 id="include-heading">A useful first message</h2>
-    <p>A few plain sentences are enough. These details help us decide whether we can help.</p>
+<div class="wrap doc">
+  <nav class="rail" aria-label="On this page">
+    <p>On this page</p>
     <ol>
-      <li>The work you want AI to help with, in the words the people doing it would use.</li>
-      <li>How it is handled today: the spreadsheet, the inbox, the person who remembers.</li>
-      <li>Roughly how many people it affects, and how often.</li>
-      <li>The systems it would have to touch.</li>
-      <li>Any deadline that is real, and why it is real.</li>
+      <li><a href="#enquiry-heading">Send an enquiry</a></li>
+      <li><a href="#include-heading">A useful first message</a></li>
+      <li><a href="#next-heading">What happens next</a></li>
+      <li><a href="#other-heading">Other contacts</a></li>
     </ol>
-    <p><strong>Keep the first email non-confidential.</strong> Do not send credentials or customer data. If the
-    conversation needs it, we will sign a mutual non-disclosure agreement first.</p>
-  </section>
+  </nav>
+  <div class="prose">
+    <section aria-labelledby="enquiry-heading">
+      <h2 id="enquiry-heading">Send a project enquiry</h2>
+      <p>Share a non-confidential outline. We save your enquiry in our private inbox and CRM so we can review and respond. See our <a href="/privacy">privacy notice</a>. Do not include passwords, customer records or sensitive personal information.</p>
+      <form id="contact-form" class="form" action="/api/contact" method="post" aria-describedby="contact-note">
+        <fieldset disabled>
+          <legend class="honeypot">Project enquiry — all fields required</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="contact-name">Your name (required)</label>
+              <input id="contact-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="contact-name-error">
+              <p id="contact-name-error" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="contact-business">Business (required)</label>
+              <input id="contact-business" name="business" autocomplete="organization" required maxlength="160" aria-describedby="contact-business-error">
+              <p id="contact-business-error" class="error" hidden></p>
+            </div>
+            <div class="field wide">
+              <label for="contact-email">Email (required)</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="contact-email-error">
+              <p id="contact-email-error" class="error" hidden></p>
+            </div>
+            <div class="field wide">
+              <label for="contact-message">What would you like help with? (required)</label>
+              <textarea id="contact-message" name="message" required minlength="10" maxlength="5000" aria-describedby="contact-message-error contact-note"></textarea>
+              <p id="contact-message-error" class="error" hidden></p>
+            </div>
+          </div>
+          <div class="honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off" maxlength="200"></div>
+          <p id="contact-note" class="note">10–5,000 characters. Submitting asks Seros, LLC to review this enquiry; it does not subscribe you to marketing.</p>
+          <div class="form-row">
+            <button class="btn btn-primary" type="submit">Submit enquiry</button>
+          </div>
+        </fieldset>
+        <p id="contact-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+      <noscript><p>The form needs JavaScript. You can always send an enquiry to <a href="mailto:team@seros.dev">team@seros.dev</a>.</p></noscript>
+    </section>
 
-  <section aria-labelledby="next-heading">
-    <h2 id="next-heading">What happens next</h2>
-    <ol>
-      <li><strong>We review the fit.</strong> We reply to project enquiries within two business days.</li>
-      <li><strong>We talk through the problem.</strong> If it looks like a fit, we book a free thirty-minute discovery call.</li>
-      <li><strong>We agree a next step.</strong> That may be a paid assessment or discovery sprint, or a clear answer that we are not the right fit.</li>
-    </ol>
-    <p>The call is not a commitment to a project. See <a href="/pricing">engagements and pricing</a>
-    for how written scope and fees are agreed before work begins.</p>
-  </section>
+    <section aria-labelledby="include-heading">
+      <h2 id="include-heading">A useful first message</h2>
+      <p>A few plain sentences are enough. These details help us decide whether we can help.</p>
+      <ol>
+        <li>The work you want AI help with, in the words the people doing it use.</li>
+        <li>How it is handled today: spreadsheet, inbox, a person who remembers.</li>
+        <li>Roughly how many people it affects, and how often.</li>
+        <li>The systems it would have to touch.</li>
+        <li>Any deadline that is real, and why it is real.</li>
+      </ol>
+      <p><strong>Keep the first email non-confidential.</strong> Do not send credentials or customer data. If the conversation needs it, we will sign a mutual non-disclosure agreement first.</p>
+    </section>
 
-  <section aria-labelledby="other-heading">
-    <h2 id="other-heading">Other contacts</h2>
-    <div class="table-scroll" role="region" aria-label="Contact subjects and email addresses" tabindex="0"><table>
-      <tr><th>Subject</th><th>Address</th></tr>
-      <tr><td>Projects and general enquiries</td><td><a href="mailto:team@seros.dev">team@seros.dev</a></td></tr>
-      <tr><td>Security reports</td><td><a href="mailto:team@seros.dev">team@seros.dev</a> (see <a href="/security">the security page</a>)</td></tr>
-      <tr><td>Privacy requests</td><td><a href="mailto:team@seros.dev">team@seros.dev</a></td></tr>
-      <tr><td>Contracts and legal</td><td><a href="mailto:team@seros.dev">team@seros.dev</a></td></tr>
-    </table></div>
-    <p>One address reaches us for every subject. Add “security”, “privacy” or “legal” to the
-    subject line so we can identify the request.</p>
-  </section>
-</div>
+    <section aria-labelledby="next-heading">
+      <h2 id="next-heading">What happens next</h2>
+      <ol>
+        <li><strong>We review fit.</strong> We reply to project enquiries within two business days.</li>
+        <li><strong>We talk through the problem.</strong> If it looks like a fit, we book a free thirty-minute discovery call.</li>
+        <li><strong>We agree the next step.</strong> That may be a paid assessment or discovery sprint, or a clear answer that we are not the right fit.</li>
+      </ol>
+      <p>The call is not a commitment to a project. See <a href="/pricing">engagements and pricing</a> for how written scope and fees are agreed before work begins.</p>
+    </section>
+
+    <section aria-labelledby="other-heading">
+      <h2 id="other-heading">Other contacts</h2>
+      <div class="table-wrap" role="region" aria-label="Contact subjects and email addresses" tabindex="0">
+        <table>
+          <tr><th>Subject</th><th>Address</th></tr>
+          <tr><td>Projects and general enquiries</td><td><a href="mailto:team@seros.dev">team@seros.dev</a></td></tr>
+          <tr><td>Security reports</td><td><a href="mailto:team@seros.dev">team@seros.dev</a> (see <a href="/security">the security page</a>)</td></tr>
+          <tr><td>Privacy requests</td><td><a href="mailto:team@seros.dev">team@seros.dev</a></td></tr>
+          <tr><td>Contracts and legal</td><td><a href="mailto:team@seros.dev">team@seros.dev</a></td></tr>
+        </table>
+      </div>
+      <p>One address reaches us for every subject. Add “security”, “privacy” or “legal” to the subject line so we can identify the request.</p>
+    </section>
+  </div>
 </div>
 </main>
-
-<footer class="site"><div class="wrap footer-grid">
-  <div><a class="brand foot-brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span></a><p class="foot-blurb">AI and agentic consulting for businesses.</p></div>
-  <div><p class="footer-label">Company</p><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/contact">Contact</a></div>
-  <div><p class="footer-label">Trust</p><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a></div>
-  <div><p class="footer-label">Legal</p><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/cookies">Cookies</a></div>
-</div><div class="wrap fineprint">&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</div></footer>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="col"><a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span></a><p class="foot-blurb">AI and agentic consulting.<br>Practical systems. Human control.</p></div>
+    <div class="col"><span class="foot-label">## Company</span><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/toolkit">Business toolkit</a><a href="/contact">Contact</a></div>
+    <div class="col"><span class="foot-label">## Trust</span><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
+    <div class="col"><span class="foot-label">## Legal</span><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <div class="wrap foot-fine"><span>&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</span><span><a href="/.well-known/security.txt">security.txt</a></span></div>
+</footer>
 </body>
 </html>

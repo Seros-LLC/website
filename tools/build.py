@@ -46,8 +46,8 @@ PAGES = [
 # cleanUrls 308-redirects every *.html request, and canonical tags omit the suffix.
 PUBLISHED_LINKS = {src: "/" + out.removesuffix(".html") for src, out, _title, _desc in PAGES}
 
-NAV = [("Services", "/services"), ("Work", "/work"), ("Engagements", "/pricing"),
-       ("Security", "/security")]
+NAV = [("./services", "/services"), ("./work", "/work"), ("./engagements", "/pricing"),
+       ("./security", "/security")]
 
 TOKEN = re.compile(r"\[\[([A-Z0-9_]+)\]\]")
 
@@ -100,19 +100,19 @@ def section_rail(body):
     if len(items) < 3:
         return ""
     links = "".join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t).strip()}</a></li>' for i, t in items)
-    return f'<nav class="page-rail numbered" aria-label="On this page"><p class="rail-label">Contents</p><ol>{links}</ol></nav>\n'
+    return f'<nav class="rail" aria-label="On this page"><p>Contents</p><ol>{links}</ol></nav>\n'
 
 
 def shell(title, desc, canonical, body):
     h1, h1_id, effective, body = split_document(body)
     effective = effective.replace("<p>", '<p class="lede">', 1)
     rail = section_rail(body)
-    rail_cls = " has-rail" if rail else ""
+    rail_cls = "" if rail else " no-rail"
     kicker = title
     nav = "\n        ".join(f'<a href="{h}"{" aria-current=\"page\"" if h == canonical else ""}>{t}</a>' for t, h in NAV)
     # The studio sells engagements, not seats: the primary action is an enquiry,
     # and it stays on this origin so no cross-host flow is implied.
-    nav += '\n        <a class="btn-nav-app" href="/contact">Book a call &rarr;</a>'
+    nav += '\n      <a class="nav-cta" href="/contact">Book a call <span aria-hidden="true">&nearr;</span></a>'
     banner = ""
     if DRAFT:
         banner = ('<p class="banner"><strong>Draft.</strong> This document has not yet been '
@@ -136,45 +136,46 @@ def shell(title, desc, canonical, body):
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#030620">
-<link rel="stylesheet" href="/assets/styles.css?v=19">
-<link rel="stylesheet" href="/assets/site-tools.css?v=1">
-<script src="/assets/page-rail.js?v=1" defer></script>
-<script src="/assets/roman-interact.js?v=3" defer></script>
+<meta name="theme-color" content="#1b3b6f">
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=20">
+<script src="/assets/site.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap rail-header">
-    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span><small>AI consulting</small></a>
-    <nav class="site" aria-label="Primary navigation">
-        {nav}
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span><span class="brand-sub">/ ai consulting</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      {nav}
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="page-hero" aria-labelledby="{h1_id}">
-  <div class="wrap page-hero-grid">
-    <div class="page-hero-copy">
-    <p class="page-kicker">Trust / {kicker}</p>
+  <div class="wrap">
+    <p class="kicker">Trust / {kicker}</p>
     {h1}
     {effective}
-    </div>
   </div>
 </section>
-<div class="wrap doc doc-body{rail_cls}">
-{rail}<div class="doc-main legal">
-{banner}
-{body}
-</div>
+<div class="wrap doc{rail_cls}">
+  {rail}<div class="prose legal-body">
+  {banner}
+  {body}
+  </div>
 </div>
 </main>
-<footer class="site"><div class="wrap footer-grid">
-  <div><a class="brand foot-brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span></a><p class="foot-blurb">AI and agentic consulting for businesses.</p></div>
-  <div><p class="footer-label">Company</p><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/contact">Contact</a></div>
-  <div><p class="footer-label">Trust</p><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
-  <div><p class="footer-label">Legal</p><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
-</div><div class="wrap fineprint">&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</div></footer>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="col"><a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span></a><p class="foot-blurb">AI and agentic consulting.<br>Practical systems. Human control.</p></div>
+    <div class="col"><span class="foot-label">## Company</span><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/toolkit">Business toolkit</a><a href="/contact">Contact</a></div>
+    <div class="col"><span class="foot-label">## Trust</span><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
+    <div class="col"><span class="foot-label">## Legal</span><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <div class="wrap foot-fine"><span>&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</span><span><a href="/.well-known/security.txt">security.txt</a></span></div>
+</footer>
 </body>
 </html>
 """

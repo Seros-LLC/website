@@ -16,41 +16,39 @@
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#030620">
-<link rel="stylesheet" href="/assets/styles.css?v=19">
-<link rel="stylesheet" href="/assets/site-tools.css?v=1">
-<script src="/assets/page-rail.js?v=1" defer></script>
-<script src="/assets/roman-interact.js?v=3" defer></script>
+<meta name="theme-color" content="#1b3b6f">
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=20">
+<script src="/assets/site.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap rail-header">
-    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span><small>AI consulting</small></a>
-    <nav class="site" aria-label="Primary navigation">
-        <a href="/services">Services</a>
-        <a href="/work">Work</a>
-        <a href="/pricing">Engagements</a>
-        <a href="/security">Security</a>
-        <a class="btn-nav-app" href="/contact">Book a call &rarr;</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span><span class="brand-sub">/ ai consulting</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/services">./services</a>
+        <a href="/work">./work</a>
+        <a href="/pricing">./engagements</a>
+        <a href="/security">./security</a>
+      <a class="nav-cta" href="/contact">Book a call <span aria-hidden="true">&nearr;</span></a>
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="page-hero" aria-labelledby="how-seros-uses-ai">
-  <div class="wrap page-hero-grid">
-    <div class="page-hero-copy">
-    <p class="page-kicker">Trust / How Seros uses AI</p>
+  <div class="wrap">
+    <p class="kicker">Trust / How Seros uses AI</p>
     <h1 id="how-seros-uses-ai">How Seros Uses AI</h1>
     <p class="lede">Effective date: September 22, 2026</p>
-    </div>
   </div>
 </section>
-<div class="wrap doc doc-body has-rail">
-<nav class="page-rail numbered" aria-label="On this page"><p class="rail-label">Contents</p><ol><li><a href="#two-different-things">Two different things</a></li><li><a href="#the-paused-in-house-product">The paused in-house product</a></li><li><a href="#what-data-goes-to-model-providers">What data goes to model providers</a></li><li><a href="#training">Training</a></li><li><a href="#human-oversight">Human oversight</a></li><li><a href="#limitations-stated-plainly">Limitations, stated plainly</a></li><li><a href="#your-controls">Your controls</a></li></ol></nav>
-<div class="doc-main legal">
-
-<p>This is the short, plain version of how Seros uses AI. The binding terms are in Section 7
+<div class="wrap doc">
+  <nav class="rail" aria-label="On this page"><p>Contents</p><ol><li><a href="#two-different-things">Two different things</a></li><li><a href="#the-paused-in-house-product">The paused in-house product</a></li><li><a href="#what-data-goes-to-model-providers">What data goes to model providers</a></li><li><a href="#training">Training</a></li><li><a href="#human-oversight">Human oversight</a></li><li><a href="#limitations-stated-plainly">Limitations, stated plainly</a></li><li><a href="#your-controls">Your controls</a></li></ol></nav>
+<div class="prose legal-body">
+  
+  <p>This is the short, plain version of how Seros uses AI. The binding terms are in Section 7
 of the <a href="/terms">Terms of Service</a>, the <a href="/privacy">Privacy Policy</a> and
 the <a href="/dpa">DPA</a>.</p>
 <h2 id="two-different-things">Two different things</h2>
@@ -125,14 +123,17 @@ replace provider-specific contractual review when a hosted transport is enabled.
 <li>Delete generated content the same way you delete any other content in your systems.</li>
 </ul>
 <p>Questions: team@seros.dev.</p>
-</div>
+  </div>
 </div>
 </main>
-<footer class="site"><div class="wrap footer-grid">
-  <div><a class="brand foot-brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>SEROS</span></a><p class="foot-blurb">AI and agentic consulting for businesses.</p></div>
-  <div><p class="footer-label">Company</p><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/contact">Contact</a></div>
-  <div><p class="footer-label">Trust</p><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
-  <div><p class="footer-label">Legal</p><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
-</div><div class="wrap fineprint">&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</div></footer>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="col"><a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28"><span class="brand-name">SEROS</span></a><p class="foot-blurb">AI and agentic consulting.<br>Practical systems. Human control.</p></div>
+    <div class="col"><span class="foot-label">## Company</span><a href="/services">Services</a><a href="/offerings">All offerings</a><a href="/work">Work</a><a href="/pricing">Engagements</a><a href="/packages">Build a package</a><a href="/toolkit">Business toolkit</a><a href="/contact">Contact</a></div>
+    <div class="col"><span class="foot-label">## Trust</span><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/subprocessors">Subprocessors</a><a href="/ai">How we use AI</a></div>
+    <div class="col"><span class="foot-label">## Legal</span><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="/acceptable-use">Acceptable use</a><a href="/billing">Billing</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <div class="wrap foot-fine"><span>&copy; 2026 Seros, LLC. Nothing on this site is legal, tax, or professional advice.</span><span><a href="/.well-known/security.txt">security.txt</a></span></div>
+</footer>
 </body>
 </html>
