@@ -6,3 +6,7 @@ __pycache__/
 .vercel
 .env*
 !.env.example
+.wrangler/
+dist-cloudflare/
+.dev.vars*
+!.dev.vars.example

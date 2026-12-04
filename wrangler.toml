@@ -1,0 +1,29 @@
+name = "seros-website-worker"
+main = "cloudflare-worker.mjs"
+compatibility_date = "2026-11-10"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+
+# Website-only routes; os.seros.dev remains on its existing auth gate until separately verified.
+routes = [
+  { pattern = "seros.dev/*", zone_name = "seros.dev" },
+  { pattern = "www.seros.dev/*", zone_name = "seros.dev" },
+  { pattern = "dashboard.seros.dev/*", zone_name = "seros.dev" },
+  { pattern = "crm.seros.dev/*", zone_name = "seros.dev" },
+]
+[build]
+command = "node tools/build-cloudflare-staging.mjs"
+
+[vars]
+SEROS_WEBSITE_INGEST_URL = "https://os.seros.dev/api/webhooks/seros-website"
+
+[assets]
+directory = "dist-cloudflare"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"
+
+[dev]
+port = 8787

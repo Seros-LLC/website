@@ -7,3 +7,9 @@ site.json
 LICENSE
 __pycache__/
 .env*
+# Cloudflare migration tooling is never a public Vercel asset.
+cloudflare-worker.mjs
+wrangler.toml
+dist-cloudflare/
+.wrangler/
+.dev.vars*

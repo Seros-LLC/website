@@ -25,7 +25,12 @@ async function boundedJson(request, limit) {
 }
 
 /** Public same-origin endpoint. The credential is only ever read on the server. */
-export function createContactHandler({ env = process.env, fetch: forward = globalThis.fetch, now = Date.now } = {}) {
+export function createContactHandler({ env = process.env, fetch: forward = globalThis.fetch, now = Date.now, getClientIp } = {}) {
+  // getClientIp: (request) => string. Defaults to Vercel's trusted chain.
+  const defaultGetClientIp = (request) =>
+    (request.headers.get('x-vercel-forwarded-for') || request.headers.get('x-forwarded-for') || 'unknown')
+      .split(',')[0].trim().slice(0, 128);
+  const ipExtractor = typeof getClientIp === 'function' ? getClientIp : defaultGetClientIp;
   const attempts = new Map();
   let total = { until: 0, count: 0 };
   return async function contact(request) {
@@ -54,9 +59,9 @@ export function createContactHandler({ env = process.env, fetch: forward = globa
     if (body.website !== '' || typeof body.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.id)) return reply({ error: 'Invalid enquiry.' }, 400);
     if (Object.keys(fields).length) return reply({ error: 'Check the highlighted fields.', fields }, 400);
 
-    // Vercel overwrites its forwarding header; never accept an IP supplied in the body.
-    // Durable authoritative per-client/email/global limits also run in OS SQLite.
-    const ip = (request.headers.get('x-vercel-forwarded-for') || request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim().slice(0, 128);
+    // Platform adapter selects the trusted IP header; Vercel default stays unchanged.
+    // These warm-instance limits supplement authoritative durable limits in OS SQLite.
+    const ip = ipExtractor(request);
     const client = createHmac('sha256', secret).update(ip).digest('hex');
     const time = now();
     if (total.until <= time) total = { until: time + WINDOW_MS, count: 0 };
