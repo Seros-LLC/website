@@ -32,6 +32,7 @@ export function createContactHandler({ env = process.env, fetch: forward = globa
       .split(',')[0].trim().slice(0, 128);
   const ipExtractor = typeof getClientIp === 'function' ? getClientIp : defaultGetClientIp;
   const attempts = new Map();
+  const delivered = new Set();
   let total = { until: 0, count: 0 };
   return async function contact(request) {
     if (request.method !== 'POST') return reply({ error: 'Use POST.' }, 405, { allow: 'POST' });
@@ -39,11 +40,21 @@ export function createContactHandler({ env = process.env, fetch: forward = globa
     if (origin !== 'https://seros.dev' && origin !== 'https://www.seros.dev') return reply({ error: 'Origin refused.' }, 403);
     if (request.headers.get('sec-fetch-site') === 'cross-site') return reply({ error: 'Origin refused.' }, 403);
     const secret = env.SEROS_WEBSITE_INGEST_SECRET;
+    const useEmail = Boolean(env.EMAIL && typeof env.EMAIL.send === 'function' && !env.SEROS_WEBSITE_INGEST_URL);
     let target;
+    let emailTo;
+    let emailFrom;
     try {
-      target = new URL(env.SEROS_WEBSITE_INGEST_URL || DEFAULT_INGEST_URL);
-      if (target.protocol !== 'https:' || target.username || target.password || target.pathname !== '/api/webhooks/seros-website' || target.search || target.hash) throw new Error('config');
       if (!secret || secret.length < 32 || secret.length > 512) throw new Error('config');
+      if (useEmail) {
+        emailTo = typeof env.CONTACT_EMAIL_TO === 'string' ? env.CONTACT_EMAIL_TO.trim() : '';
+        emailFrom = typeof env.CONTACT_EMAIL_FROM === 'string' && env.CONTACT_EMAIL_FROM.trim() ? env.CONTACT_EMAIL_FROM.trim() : 'website@seros.dev';
+        if (!emailTo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTo)) throw new Error('config');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailFrom)) throw new Error('config');
+      } else {
+        target = new URL(env.SEROS_WEBSITE_INGEST_URL || DEFAULT_INGEST_URL);
+        if (target.protocol !== 'https:' || target.username || target.password || target.pathname !== '/api/webhooks/seros-website' || target.search || target.hash) throw new Error('config');
+      }
     } catch { return reply({ error: 'The contact form is not available. Please email team@seros.dev.' }, 503); }
     if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) return reply({ error: 'Send JSON.' }, 415);
     let body;
@@ -75,11 +86,41 @@ export function createContactHandler({ env = process.env, fetch: forward = globa
     if (entry.count >= 10 || total.count >= 200) return reply({ error: 'Too many attempts. Please try later or email team@seros.dev.' }, 429, { 'retry-after': '600' });
     entry.count++;
     total.count++;
+    const cleanId = body.id.toLowerCase();
+    const cleanName = body.name.trim();
+    const cleanBusiness = body.business.trim();
+    const cleanEmail = body.email.toLowerCase();
+    const cleanMessage = body.message.trim();
+    if (useEmail) {
+      if (delivered.has(cleanId)) return reply({ ok: true, id: cleanId }, 200);
+      try {
+        await env.EMAIL.send({
+          to: emailTo,
+          from: { email: emailFrom, name: 'Seros Website' },
+          replyTo: { email: cleanEmail, name: cleanName },
+          subject: `[seros.dev enquiry] ${cleanBusiness} - ${cleanName}`.slice(0, 200),
+          text: [
+            `Name: ${cleanName}`,
+            `Business: ${cleanBusiness}`,
+            `Email: ${cleanEmail}`,
+            `Submission ID: ${cleanId}`,
+            '',
+            cleanMessage,
+            '',
+          ].join('\n'),
+        });
+        if (delivered.size >= 500) delivered.clear();
+        delivered.add(cleanId);
+        return reply({ ok: true, id: cleanId }, 201);
+      } catch {
+        return reply({ error: 'We could not confirm receipt. Try again with the same message, or email team@seros.dev.' }, 503);
+      }
+    }
     try {
       const response = await forward(target.toString(), {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20000),
         headers: { 'content-type': 'application/json', origin, 'x-seros-website-secret': secret, 'x-seros-website-client': client },
-        body: JSON.stringify({ id: body.id.toLowerCase(), name: body.name.trim(), business: body.business.trim(), email: body.email.toLowerCase(), message: body.message.trim(), website: '' }),
+        body: JSON.stringify({ id: cleanId, name: cleanName, business: cleanBusiness, email: cleanEmail, message: cleanMessage, website: '' }),
       });
       if (response.status === 429) return reply({ error: 'Too many enquiries. Please try later or email team@seros.dev.' }, 429, { 'retry-after': '3600' });
       if (response.status === 409) return reply({ error: 'Your submission changed. Reload this page before sending a new message.' }, 409);

@@ -132,3 +132,26 @@ test('distinct bindings do not reuse an earlier environment; only Cloudflare IP 
     assert.equal((await worker.fetch(post({ 'cf-connecting-ip': '192.0.2.1' }), env)).status, 429, 'handler rate limit must persist');
   } finally { globalThis.fetch = original; }
 });
+
+test('Worker delivers enquiry via EMAIL binding without calling external fetch', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('must not call external fetch in EMAIL mode'); };
+  try {
+    const sent = [];
+    const env = {
+      SEROS_WEBSITE_INGEST_SECRET: 's'.repeat(48),
+      CONTACT_EMAIL_TO: 'jrdurham54@gmail.com',
+      CONTACT_EMAIL_FROM: 'website@seros.dev',
+      EMAIL: { send: async msg => { sent.push(msg); return { messageId: 'ok' }; } },
+    };
+    const response = await worker.fetch(new Request('https://seros.dev/api/contact', {
+      method: 'POST',
+      headers: { origin: 'https://seros.dev', 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.7' },
+      body: JSON.stringify(enquiry),
+    }), env);
+    assert.equal(response.status, 201);
+    assert.deepEqual(await response.json(), { ok: true, id: enquiry.id });
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to, 'jrdurham54@gmail.com');
+  } finally { globalThis.fetch = original; }
+});

@@ -16,7 +16,13 @@ routes = [
 command = "node tools/build-cloudflare-staging.mjs"
 
 [vars]
-SEROS_WEBSITE_INGEST_URL = "https://os.seros.dev/api/webhooks/seros-website"
+CONTACT_EMAIL_TO = "jrdurham54@gmail.com"
+CONTACT_EMAIL_FROM = "website@seros.dev"
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "jrdurham54@gmail.com"
+allowed_sender_addresses = ["website@seros.dev"]
 
 [assets]
 directory = "dist-cloudflare"

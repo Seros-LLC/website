@@ -74,3 +74,44 @@ test('the deployed web-standard export handles a real loopback HTTP request', as
     assert.deepEqual(await response.json(), { error: 'Origin refused.' });
   } finally { server.close(); await once(server, 'close'); }
 });
+
+test('delivers a valid enquiry via Cloudflare Email Service when EMAIL binding is configured without ingest URL', async () => {
+  const sent = [];
+  const handler = createContactHandler({
+    env: {
+      SEROS_WEBSITE_INGEST_SECRET: secret,
+      CONTACT_EMAIL_TO: 'jrdurham54@gmail.com',
+      CONTACT_EMAIL_FROM: 'website@seros.dev',
+      EMAIL: { send: async (msg) => { sent.push(msg); return { messageId: '<msg-1@seros.dev>' }; } },
+    },
+  });
+  const first = await handler(request(data));
+  assert.equal(first.status, 201);
+  assert.deepEqual(await first.json(), { ok: true, id: data.id });
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'jrdurham54@gmail.com');
+  assert.deepEqual(sent[0].from, { email: 'website@seros.dev', name: 'Seros Website' });
+  assert.deepEqual(sent[0].replyTo, { email: 'alex@example.test', name: 'Alex Taylor' });
+  assert.match(sent[0].subject, /Example Studio/);
+  assert.match(sent[0].text, /Please help us improve our onboarding process\./);
+
+  const retry = await handler(request(data));
+  assert.equal(retry.status, 200);
+  assert.equal(sent.length, 1);
+});
+
+test('Email Service mode fails closed when recipient is missing or send throws', async () => {
+  const noTo = createContactHandler({
+    env: { SEROS_WEBSITE_INGEST_SECRET: secret, EMAIL: { send: async () => ({ messageId: '1' }) } },
+  });
+  assert.equal((await noTo(request(data))).status, 503);
+
+  const failing = createContactHandler({
+    env: {
+      SEROS_WEBSITE_INGEST_SECRET: secret,
+      CONTACT_EMAIL_TO: 'jrdurham54@gmail.com',
+      EMAIL: { send: async () => { throw new Error('smtp down'); } },
+    },
+  });
+  assert.equal((await failing(request(data))).status, 503);
+});
