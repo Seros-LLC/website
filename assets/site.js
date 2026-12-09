@@ -286,11 +286,11 @@
         ['> awaiting approval: support@example', '  apology and refund drafted', '  1 flag attached'],
         ['> record:', '  ticket for order #44817', '  decision ..... {D}', '  by ........... a person, not the agent'] ] },
       intake: { label: 'New client intake', log: [
-        ['> form: new enquiry from "Linden Dental" (fictional)', '  service: appointment reminders'],
-        ['> extract:', '  practice ..... Linden Dental', '  size ......... 3 chairs', '  systems ...... practice software, email'],
-        ['> policy:', '  [ok]   in a service area we offer', '  [ok]   no patient data in the message', '  [flag] health data: needs a signed agreement'],
+        ['> form: new enquiry from "Linden Accounting" (fictional)', '  service: document follow-ups'],
+        ['> extract:', '  firm ......... Linden Accounting', '  size ......... 6 staff', '  systems ...... client portal, email'],
+        ['> policy:', '  [ok]   in a service area we offer', '  [ok]   no client records in the message', '  [flag] financial records: needs an NDA first'],
         ['> awaiting approval: owner@example', '  reply and call slot drafted', '  1 flag attached'],
-        ['> record:', '  enquiry from Linden Dental', '  decision ..... {D}', '  by ........... a person, not the agent'] ] }
+        ['> record:', '  enquiry from Linden Accounting', '  decision ..... {D}', '  by ........... a person, not the agent'] ] }
     };
     var STEPS = [
       { name: 'Received', title: 'A request arrives', body: 'A fictional request is read and logged. Nothing has been decided.', next: 'Read and extract' },

@@ -6,6 +6,10 @@ Internal prices, scores, risk notes and market sources are deliberately excluded
 because the catalog prices assume a rate that has not been adopted. Public pricing
 stays on /pricing ($150/h, fixed fees quoted after discovery).
 
+Categories in WITHDRAWN are not published at all (owner decision 2026-12-09: no
+healthcare or dental work until a HIPAA Business Associate Agreement exists). They stay in
+the internal catalog; business/delivery/DELIVERY-MATRIX.md lists them as pulled.
+
 Usage: python3 tools/build_offerings.py [path/to/offers.csv]
 """
 import csv
@@ -29,10 +33,12 @@ CATEGORY_ORDER = [
     'Sales and marketing automation', 'Finance and accounting automation', 'HR and recruiting',
     'Web, portals and MVPs', 'AI engineering and ops services', 'Managed services and retainers',
     'Training and digital products', 'Micro-SaaS products',
-    'Vertical: healthcare and dental', 'Vertical: legal and accounting firms',
+    'Vertical: legal and accounting firms',
     'Vertical: home services and trades', 'Vertical: real estate and property',
     'Vertical: e-commerce and retail', 'Vertical: hospitality and fitness',
 ]
+WITHDRAWN = {'Vertical: healthcare and dental'}
+PUBLISHED = 288
 
 
 def slug(text):
@@ -40,7 +46,8 @@ def slug(text):
 
 
 def load(path):
-    rows = list(csv.DictReader(open(path, newline='', encoding='utf-8')))
+    rows = [r for r in csv.DictReader(open(path, newline='', encoding='utf-8'))
+            if r['Category'] not in WITHDRAWN]
     groups = OrderedDict((c, []) for c in CATEGORY_ORDER)
     for r in rows:
         groups.setdefault(r['Category'], []).append(r)
@@ -112,12 +119,12 @@ TEMPLATE = '''<!doctype html>
   <div class="wrap">
     <p class="kicker">Offerings / The full catalog</p>
     <h1 id="page-title">{total} ways we can help.</h1>
-    <p class="lede">Explore 300 potential services, workflows and product concepts, grouped by area. Availability, feasibility and scope are confirmed in a conversation. Product concepts are not necessarily available off the shelf. Professional services are $150 per hour, and fixed-fee builds are quoted after a free discovery call. See <a href="/pricing">engagements</a> for how pricing works.</p>
+    <p class="lede">Explore {total} potential services, workflows and product concepts, grouped by area. Availability, feasibility and scope are confirmed in a conversation. Product concepts are not necessarily available off the shelf. Professional services are $150 per hour, and fixed-fee builds are quoted after a free discovery call. See <a href="/pricing">engagements</a> for how pricing works.</p>
   </div>
 </section>
 <div class="wrap doc no-rail">
   <div class="offer-controls" role="search" hidden data-offer-controls>
-    <div class="field"><label for="offer-search">Search offerings</label><input id="offer-search" type="search" autocomplete="off" placeholder="Try: invoices, intake, dental, CRM (press /)"></div>
+    <div class="field"><label for="offer-search">Search offerings</label><input id="offer-search" type="search" autocomplete="off" placeholder="Try: invoices, intake, quotes, CRM (press /)"></div>
     <div class="field"><label for="offer-area">Area</label><select id="offer-area"><option value="">All areas</option>{filters}</select></div>
     <button class="btn" type="button" data-offer-clear>Clear filters</button>
   </div>
@@ -150,6 +157,6 @@ TEMPLATE = '''<!doctype html>
 if __name__ == '__main__':
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_CSV
     rows, groups = load(src)
-    assert len(rows) == 300, f'expected 300 offers, got {len(rows)}'
+    assert len(rows) == PUBLISHED, f'expected {PUBLISHED} published offers, got {len(rows)}'
     (ROOT / 'offerings.html').write_text(render(rows, groups), encoding='utf-8')
     print(f'wrote offerings.html with {len(rows)} offers in {sum(1 for g in groups.values() if g)} areas')

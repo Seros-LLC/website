@@ -82,13 +82,13 @@ try {
   assert.equal(await page.locator('#workflow-demo').getAttribute('data-demo-state'), 'proposed');
   await page.locator('[data-scenario="intake"]').click();
   await advance();
-  assert.match(await page.locator('.demo-checks').innerText(), /BAA/);
+  assert.match(await page.locator('.demo-checks').innerText(), /NDA/);
   await page.locator('[data-demo-choice="held"]').click();
   assert.equal(await page.locator('#workflow-demo').getAttribute('data-demo-state'), 'held');
   await page.goto(base + '/offerings');
-  assert.equal(await page.locator('[data-offer]:visible').count(), 300, 'all offerings visible');
-  await page.locator('#offer-search').fill('dental recall');
-  await page.waitForFunction(() => /Showing [0-9]+ of 300/.test(document.querySelector('[data-offer-status]').textContent));
+  assert.equal(await page.locator('[data-offer]:visible').count(), 288, 'all offerings visible');
+  await page.locator('#offer-search').fill('invoice reminder');
+  await page.waitForFunction(() => /Showing [0-9]+ of 288/.test(document.querySelector('[data-offer-status]').textContent));
   assert.ok(await page.locator('[data-offer]:visible').count() >= 1, 'search finds offerings');
   await page.locator('#offer-search').fill('zzzz-no-match');
   await page.waitForFunction(() => !document.querySelector('[data-offer-empty]').hidden);
@@ -96,7 +96,7 @@ try {
   await page.locator('#offer-type').selectOption('monthly-engagement');
   assert.equal(await page.locator('[data-offer]:visible').count(), 17, 'type filter');
   await page.locator('[data-offer-clear]').click();
-  assert.equal(await page.locator('[data-offer]:visible').count(), 300, 'clear resets filters');
+  assert.equal(await page.locator('[data-offer]:visible').count(), 288, 'clear resets filters');
   assert.equal(await page.locator('#offer-search').evaluate(el => el === document.activeElement), true);
   for (const id of ['strategy', 'automation', 'care']) {
     await page.goto(base + '/services#' + id);
@@ -119,7 +119,7 @@ try {
   assert.ok(await staticPage.locator('.hero-copy .btn').isVisible(), 'primary CTA works without JS');
   assert.equal(await staticPage.locator('.demo-controls').isVisible(), false, 'demo controls hidden without JS');
   await staticPage.goto(base + '/offerings');
-  assert.equal(await staticPage.locator('[data-offer]:visible').count(), 300, 'all catalog entries work without JS');
+  assert.equal(await staticPage.locator('[data-offer]:visible').count(), 288, 'all catalog entries work without JS');
   assert.equal(await staticPage.locator('[data-offer-controls]').isVisible(), false, 'filters hidden without JS');
   await noJS.close();
   assert.deepEqual(errors, [], 'no uncaught browser errors');

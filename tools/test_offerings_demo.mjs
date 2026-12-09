@@ -35,10 +35,11 @@ test('offerings search matches all words, case and punctuation insensitive', () 
   assert.equal(offers.matches('anything', '   '), true);
 });
 
-test('offerings page lists exactly 300 offers with no internal pricing or risk data', () => {
+test('offerings page lists the 288 published offers, no healthcare, and no internal pricing or risk data', () => {
   const html = readFileSync(join(ROOT, 'offerings.html'), 'utf8');
-  assert.equal((html.match(/data-offer /g) || html.match(/data-offer data-unit/g) || []).length, 300);
-  assert.equal((html.match(/class="offer-group"/g) || []).length, 20);
+  assert.equal((html.match(/data-offer /g) || html.match(/data-offer data-unit/g) || []).length, 288);
+  assert.equal((html.match(/class="offer-group"/g) || []).length, 19);
+  assert.doesNotMatch(html, /healthcare|dental|patient|clinic/i, 'healthcare offers are withdrawn until a BAA exists');
   assert.doesNotMatch(html, /\$(?!150 per hour)[0-9][0-9,]{2,}|Effective \$|Risk note|Market source|HIPAA: BAA|rockstardeveloper/);
   assert.match(html, /\$150 per hour/);
   assert.match(html, /<link rel="canonical" href="https:\/\/seros\.dev\/offerings">/);

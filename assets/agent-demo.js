@@ -37,16 +37,16 @@
     intake: {
       label: 'New client intake',
       source: 'Website contact form',
-      input: 'We are a 12-person dental practice. Front desk spends hours on recall reminders and insurance verification. Can you help? We use Dentrix.',
-      fields: [['Organization', 'Dental practice, 12 staff'], ['Problem', 'Recall reminders, insurance verification'], ['Systems', 'Dentrix'], ['Data class', 'Likely PHI (health information)'], ['Fit', 'Matches a documented offering area']],
+      input: 'We are a 6-person accounting firm. Staff spend hours every tax season chasing clients for missing W-2s and 1099s. Can you help? We use a client portal and QuickBooks.',
+      fields: [['Organization', 'Accounting firm, 6 staff'], ['Problem', 'Chasing missing tax documents'], ['Systems', 'Client portal, QuickBooks'], ['Data class', 'Financial records (sensitive)'], ['Fit', 'Matches a documented offering area']],
       checks: [
         ['pass', 'Inquiry is in a supported service area'],
-        ['flag', 'Health data involved. A BAA and data review are required before any access.'],
+        ['flag', 'Client financial records involved. A data review and an NDA are required before any access.'],
         ['pass', 'No commitments, pricing or timelines in the draft'],
-        ['pass', 'No patient data requested in the reply']
+        ['pass', 'No client documents requested in the reply']
       ],
-      confidence: 'Classification is clear. One compliance flag.',
-      draft: 'Thanks for reaching out. Recall reminders and insurance verification are both areas we work in. Before we look at any systems, we would start with a free 30-minute call about how the work happens today. Please do not send any patient information by email.',
+      confidence: 'Classification is clear. One data-handling flag.',
+      draft: 'Thanks for reaching out. Chasing missing tax documents is an area we work in. Before we look at any systems, we would start with a free 30-minute call about how the work happens today. Please do not send any client documents by email.',
       action: 'Send reply and propose discovery call times'
     }
   };

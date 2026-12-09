@@ -130,7 +130,7 @@ try {
     await search.fill('invoice');
     await page.waitForTimeout(200);
     const shown = await page.locator('.offer:not([hidden])').count();
-    check(shown > 0 && shown < 300, `offerings search filters by touch (${shown} shown)`);
+    check(shown > 0 && shown < 288, `offerings search filters by touch (${shown} shown)`);
     check(await page.locator('.offer-controls').evaluate(el => getComputedStyle(el).position) !== 'sticky', 'offerings filters do not stick over phone content');
     await context.close();
   }
