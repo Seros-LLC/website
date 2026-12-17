@@ -56,7 +56,7 @@ The Imperium system keeps the editorial layout and uses the ancient Roman ASCII 
 - Body line-height 1.65. Use 16px or larger for main mobile prose. Supporting metadata may be smaller, but remains high contrast.
 - Semantic links for navigation and native buttons for state changes.
 - One primary action per local context. The contact page offers both email and a same-origin form; neither sends marketing subscriptions.
-- Decorative hero motion pauses offscreen, on hidden tabs or by user control. Reduced motion disables animations. Main copy never moves.
+- The hero ASCII engraving is an interactive background layer behind the copy. Decorative motion pauses offscreen, on hidden tabs or by user control. The visible pause/play accessibility toggle uses `aria-pressed`, remembers its state in localStorage, and defaults to paused under reduced motion. Main copy never moves.
 - Focus is bronze (`#845a1b`) on light surfaces. Never remove outlines.
 
 ## Demonstration

@@ -18,8 +18,8 @@
 <meta name="theme-color" content="#1b3b6f">
 <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=20">
-<script src="/assets/site.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/styles.css?v=21">
+<script src="/assets/site.js?v=2" defer></script>
 <script src="/assets/site-tools.js?v=4" defer></script>
 <script src="/assets/contact-form.js?v=1" defer></script>
 </head>
@@ -38,26 +38,9 @@
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="kicker">Independent AI &amp; agentic consulting</p>
-      <h1 id="hero-heading">Make AI useful.<br>Keep people <em>in control.</em></h1>
-      <p class="lede">Less repetitive work. More room for the work that matters. We find where AI pays off in your business, then design, build and run the systems.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="/contact">Let’s talk about your business <span aria-hidden="true">&nearr;</span></a>
-        <a class="btn" href="#services">Explore what we do <span aria-hidden="true">&darr;</span></a>
-      </div>
-      <p class="note">&gt; A free discovery call. An honest answer about fit.</p>
-    </div>
-    <figure class="stage" data-temple>
-      <div class="stage-bar">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>seros@forvm:~</span>
-        <span aria-hidden="true">S / 01</span>
-      </div>
-      <div class="stage-body">
-        <pre class="ascii" aria-hidden="true">                                   .-'-.
+<section class="hero" data-temple aria-labelledby="hero-heading">
+  <div class="hero-bg" aria-hidden="true">
+    <pre class="ascii hero-ascii" data-ascii aria-hidden="true">                                   .-'-.
                                 .-'     '-.
                              .-'           '-.
                           .-'    S E R O S    '-.
@@ -71,14 +54,24 @@
                       [_]   [_]   [_]   [_]   [_]   [_]
                      ___________________________________
                     |___________________________________|</pre>
-      </div>
-      <figcaption class="stage-cap">
-        <span class="inscr" aria-hidden="true">ARS / INTELLIGENTIA / HUMANITAS</span>
-        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>Pause motion</button>
-      </figcaption>
-    </figure>
   </div>
-  <div class="wrap">
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <p class="kicker">Independent AI &amp; agentic consulting</p>
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background animation">
+        <span class="motion-toggle-icon" aria-hidden="true"></span>
+        <span class="motion-toggle-text" data-motion-label>Pause motion</span>
+      </button>
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-heading">Make AI useful.<br>Keep people <em>in control.</em></h1>
+      <p class="lede">Less repetitive work. More room for the work that matters. We find where AI pays off in your business, then design, build and run the systems.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/contact">Let’s talk about your business <span aria-hidden="true">&nearr;</span></a>
+        <a class="btn" href="#services">Explore what we do <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <p class="note">&gt; A free discovery call. An honest answer about fit.</p>
+    </div>
     <ul class="principles" aria-label="Our working principles">
       <li><b>[I]</b><span>Written advice, not a sales pitch.</span></li>
       <li><b>[II]</b><span>Human approval where it matters.</span></li>

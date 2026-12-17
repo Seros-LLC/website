@@ -5,8 +5,43 @@
   var root = document.documentElement;
   root.classList.add('js');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  var paused = false;
-  var still = function () { return reduced.matches || paused || document.hidden; };
+  var MOTION_KEY = 'seros-motion';
+  function readMotion() {
+    try {
+      var value = localStorage.getItem(MOTION_KEY);
+      return value === 'paused' || value === 'running' ? value : null;
+    } catch (_) { return null; }
+  }
+  function saveMotion(value) {
+    try { localStorage.setItem(MOTION_KEY, value); } catch (_) {}
+  }
+  var userChoice = readMotion();
+  var paused = userChoice ? userChoice === 'paused' : reduced.matches;
+  var still = function () { return paused || document.hidden; };
+  function syncMotion() {
+    root.classList.toggle('motion-paused', paused);
+    [].slice.call(document.querySelectorAll('[data-motion-toggle]')).forEach(function (tog) {
+      tog.setAttribute('aria-pressed', String(paused));
+      tog.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
+      var label = tog.querySelector('[data-motion-label]');
+      if (label) label.textContent = paused ? 'Play motion' : 'Pause motion';
+    });
+  }
+  [].slice.call(document.querySelectorAll('[data-motion-toggle]')).forEach(function (tog) {
+    tog.addEventListener('click', function () {
+      paused = !paused;
+      userChoice = paused ? 'paused' : 'running';
+      saveMotion(userChoice);
+      syncMotion();
+    });
+  });
+  reduced.addEventListener('change', function () {
+    if (userChoice) return;
+    paused = reduced.matches;
+    syncMotion();
+  });
+  syncMotion();
+  if (document.querySelector('[data-motion-toggle]')) root.classList.add('js-motion');
   var NUM = 'IVXLCDM';
   var pick = function (s) { return s[(Math.random() * s.length) | 0]; };
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
@@ -98,7 +133,8 @@
   /* ---------- Hero temple: pointer is a light source, press sends a ripple of numerals ---------- */
   var stage = document.querySelector('[data-temple]');
   if (stage) (function () {
-    var pre = stage.querySelector('pre'), body = stage.querySelector('.stage-body');
+    var pre = stage.querySelector('pre');
+    if (!pre) return;
     var W = 74, H = 29, C = 37;
     var cells = [];
     function hash(x, y) { var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); }
@@ -129,9 +165,8 @@
     for (var x7 = 0; x7 < W; x7++) set(x7, 28, 2, '~');
 
     var RAMP = ' .,:;-=+*#%@';
-    var lx = C, ly = 6, tx = C, ty = 6, over = false, ripples = [], last = 0, visible = true, t0 = performance.now();
-    function frame(now) {
-      var t = (now - t0) / 1000;
+    var lx = C, ly = 14, tx = C, ty = 13, over = false, ripples = [], last = 0, visible = true, clock = 0;
+    function frame(t) {
       if (!over) { tx = C + Math.sin(t * 0.35) * 26; ty = 13 + Math.sin(t * 0.52) * 9; }
       lx += (tx - lx) * 0.12; ly += (ty - ly) * 0.12;
       ripples = ripples.filter(function (r) { r.r += 0.9; return r.r < 60; });
@@ -163,30 +198,33 @@
       pre.innerHTML = out;
     }
     function loop(now) {
-      if (visible && !still() && now - last > 40) { last = now; frame(now); }
       requestAnimationFrame(loop);
+      if (!visible || still()) return;
+      if (last && now - last < 40) return;
+      if (last) clock += Math.min(0.1, (now - last) / 1000);
+      last = now;
+      frame(clock);
     }
     function toCell(e) {
-      var r = pre.getBoundingClientRect();
+      var r = stage.getBoundingClientRect();
       var cw = r.width / W, chh = r.height / H;
       return { x: (e.clientX - r.left) / cw, y: (e.clientY - r.top) / chh };
     }
-    body.addEventListener('pointermove', function (e) { var c = toCell(e); over = true; tx = c.x; ty = c.y; if (still()) frame(performance.now()); });
-    body.addEventListener('pointerleave', function () { over = false; });
-    body.addEventListener('pointerdown', function (e) { var c = toCell(e); tx = c.x; ty = c.y; ripples.push({ x: c.x, y: c.y, r: 0 }); if (reduced.matches) frame(performance.now()); });
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(stage);
-    frame(performance.now());
-    requestAnimationFrame(loop);
-
-    var tog = stage.querySelector('[data-motion-toggle]');
-    if (tog) {
-      tog.hidden = reduced.matches;
-      tog.addEventListener('click', function () {
-        paused = !paused;
-        tog.setAttribute('aria-pressed', String(paused));
-        tog.textContent = paused ? 'Resume motion' : 'Pause motion';
-      });
+    function isControl(e) {
+      return !!(e.target && e.target.closest && e.target.closest('a, button, input, textarea, select, label, summary'));
     }
+    stage.addEventListener('pointermove', function (e) {
+      if (still()) return;
+      var c = toCell(e); over = true; tx = c.x; ty = c.y;
+    }, { passive: true });
+    stage.addEventListener('pointerleave', function () { over = false; });
+    stage.addEventListener('pointerdown', function (e) {
+      if (still() || isControl(e)) return;
+      var c = toCell(e); over = true; tx = c.x; ty = c.y; ripples.push({ x: c.x, y: c.y, r: 0 });
+    }, { passive: true });
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(stage);
+    frame(0);
+    requestAnimationFrame(loop);
   })();
 
   /* ---------- Card glyphs: animate on hover / focus ---------- */
@@ -209,7 +247,7 @@
     var fn = GLY[pre.getAttribute('data-glyph')]; if (!fn) return;
     var card = pre.closest('.card') || pre, t = 0, timer = null;
     pre.textContent = fn(0);
-    function start() { if (timer || still()) return; timer = setInterval(function () { t++; pre.textContent = fn(t); }, 90); }
+    function start() { if (timer || still()) return; timer = setInterval(function () { if (still()) { stop(); return; } t++; pre.textContent = fn(t); }, 90); }
     function stop() { clearInterval(timer); timer = null; }
     card.addEventListener('pointerenter', start); card.addEventListener('focusin', start);
     card.addEventListener('pointerleave', stop); card.addEventListener('focusout', stop);
@@ -221,7 +259,7 @@
   /* ---------- Typed tree (delivery record) ---------- */
   document.querySelectorAll('[data-type]').forEach(function (pre) {
     var full = pre.textContent;
-    if (reduced.matches) return;
+    if (still()) return;
     var lines = full.split('\n');
     var started = false;
     function run() {

@@ -96,9 +96,9 @@ TEMPLATE = '''<!doctype html>
 <meta name="theme-color" content="#1b3b6f">
 <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=20">
+<link rel="stylesheet" href="/assets/styles.css?v=21">
 <script src="/assets/offerings.js?v=3" defer></script>
-<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -53,3 +53,17 @@ test('homepage and package page expose accessible, progressive-enhancement hooks
   assert.match(packages, /name="fit-consequential"/);
   assert.match(packages, /Nothing you select here is sent or stored/);
 });
+
+test('hero motion background exposes accessible, persistent pause controls', () => {
+  const home = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const site = readFileSync(join(ROOT, 'assets/site.js'), 'utf8');
+  assert.match(home, /<section class="hero" data-temple/);
+  assert.match(home, /class="hero-bg" aria-hidden="true"/);
+  assert.match(home, /class="[^"]*hero-ascii[^"]*" data-ascii aria-hidden="true"/);
+  assert.match(home, /data-motion-toggle[^>]*aria-pressed="false"[^>]*aria-label="Pause background animation"/);
+  assert.match(site, /prefers-reduced-motion/);
+  assert.match(site, /localStorage/);
+  assert.match(site, /seros-motion/);
+  assert.match(site, /aria-pressed/);
+  assert.match(site, /motion-paused/);
+});

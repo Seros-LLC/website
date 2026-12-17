@@ -56,7 +56,7 @@ Bump `styles.css?v=N` in every HTML file **and** in `tools/build.py` together. O
 
 ## Design system
 
-`assets/styles.css` (`:root`) is the source of truth, and `DESIGN.md` describes the intent. The current **Imperium** system uses a parchment ground (`#f4f0e6`), warm surfaces (`#ebe5d6`), navy ink (`#14223b`), navy accent (`#1b3b6f`), bronze rules and focus (`#845a1b`), and muted text (`#4f5a6b`). Headings and wordmark use self-hosted Cinzel; body copy, navigation and labels use self-hosted Plex Mono; ASCII panels use JetBrains Mono. The hero uses a local ASCII engraving with pause control and reduced-motion support; the Discobolus engraving remains the icon and original art. No stock photography, invented client proof or certifications. The header stays in document flow and every navigation route remains available on small screens.
+`assets/styles.css` (`:root`) is the source of truth, and `DESIGN.md` describes the intent. The current **Imperium** system uses a parchment ground (`#f4f0e6`), warm surfaces (`#ebe5d6`), navy ink (`#14223b`), navy accent (`#1b3b6f`), bronze rules and focus (`#845a1b`), and muted text (`#4f5a6b`). Headings and wordmark use self-hosted Cinzel; body copy, navigation and labels use self-hosted Plex Mono; ASCII panels use JetBrains Mono. The hero uses its local ASCII engraving as an interactive, rounded background with a visible pause/play accessibility toggle that remembers its choice and respects reduced motion; the Discobolus engraving remains the icon and original art. No stock photography, invented client proof or certifications. The header stays in document flow and every navigation route remains available on small screens.
 
 ## Deploy
 
