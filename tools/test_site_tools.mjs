@@ -68,25 +68,28 @@ test('hero motion background exposes accessible, persistent pause controls', () 
   assert.match(site, /motion-paused/);
 });
 
-test('every page carries adaptive chrome borders, rounded corners and matching theme-color meta', () => {
+test('every page keeps adaptive theme-color meta and rounded page-edge border without panel corners', () => {
   const css = readFileSync(join(ROOT, 'assets/styles.css'), 'utf8');
   assert.match(css, /--chrome-border:#f1f3f4/);
   assert.match(css, /prefers-color-scheme:dark\)\{:root\{--chrome-border:#35363a\}\}/);
-  assert.match(css, /\.site-header\{[^}]*border:1px solid var\(--chrome-border\)[^}]*border-radius:var\(--chrome-radius\)[^}]*corner-shape:squircle/);
-  assert.match(css, /\.site-footer\{[^}]*border:1px solid var\(--chrome-border\)[^}]*border-radius:var\(--chrome-radius\)[^}]*corner-shape:squircle/);
+  assert.match(css, /html\{[^}]*background:var\(--chrome-border\)/);
+  assert.match(css, /body\{[^}]*padding:var\(--chrome-radius\) 0[^}]*border-top-color:var\(--chrome-border\)[^}]*border-bottom-color:var\(--chrome-border\)[^}]*border-radius:var\(--chrome-radius\)[^}]*corner-shape:squircle/);
+  assert.match(css, /\.site-header\{position:sticky;top:0;[^}]*(?!border-radius)/);
+  assert.doesNotMatch(css, /\.site-header\{[^}]*(border-radius|corner-shape)/);
+  assert.doesNotMatch(css, /\.site-footer\{[^}]*(border-radius|corner-shape)/);
   const light = '<meta name="theme-color" content="#f1f3f4" media="(prefers-color-scheme: light)">';
   const dark = '<meta name="theme-color" content="#35363a" media="(prefers-color-scheme: dark)">';
   for (const name of readdirSync(ROOT).filter(n => n.endsWith('.html'))) {
     const page = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(page.includes(light), `${name} light theme-color`);
     assert.ok(page.includes(dark), `${name} dark theme-color`);
-    assert.ok(page.includes('styles.css?v=23'), `${name} stylesheet version`);
+    assert.ok(page.includes('styles.css?v=24'), `${name} stylesheet version`);
   }
   for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
     const generator = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(generator.includes(light), `${name} light theme-color`);
     assert.ok(generator.includes(dark), `${name} dark theme-color`);
-    assert.ok(generator.includes('styles.css?v=23'), `${name} stylesheet version`);
+    assert.ok(generator.includes('styles.css?v=24'), `${name} stylesheet version`);
   }
 });
 
