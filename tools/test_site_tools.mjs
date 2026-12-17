@@ -83,13 +83,13 @@ test('every page keeps adaptive theme-color meta and rounded page-edge border wi
     const page = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(page.includes(light), `${name} light theme-color`);
     assert.ok(page.includes(dark), `${name} dark theme-color`);
-    assert.ok(page.includes('styles.css?v=25'), `${name} stylesheet version`);
+    assert.ok(page.includes('styles.css?v=26'), `${name} stylesheet version`);
   }
   for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
     const generator = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(generator.includes(light), `${name} light theme-color`);
     assert.ok(generator.includes(dark), `${name} dark theme-color`);
-    assert.ok(generator.includes('styles.css?v=25'), `${name} stylesheet version`);
+    assert.ok(generator.includes('styles.css?v=26'), `${name} stylesheet version`);
   }
 });
 
@@ -103,4 +103,7 @@ test('hero omits the old principles list, hero footer row and frosted copy blur'
   assert.doesNotMatch(css, /\.hero \.foot-row/);
   assert.doesNotMatch(css, /backdrop-filter:blur\(6px\)/);
   assert.match(css, /\.hero-copy\{display:flex;flex-direction:column;gap:22px;max-width:min\(660px,100%\)\}/);
+  assert.match(css, /\.hero-bg\{[^}]*container-type:size\}/);
+  assert.match(css, /@supports \(font-size:1cqw\)\{\s*\.hero-ascii\{font-size:min\(calc\(\(100cqw - 64px\) \* \.02252\),calc\(\(100cqh - 64px\) \* \.03284\)\)\}/);
+  assert.match(css, /@media \(max-width:640px\)\{\s*\.hero-ascii\{[^}]*font-size:calc\(\(100cqh - 64px\) \* \.03284\)/);
 });
