@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -66,4 +66,26 @@ test('hero motion background exposes accessible, persistent pause controls', () 
   assert.match(site, /seros-motion/);
   assert.match(site, /aria-pressed/);
   assert.match(site, /motion-paused/);
+});
+
+test('every page carries adaptive chrome borders, rounded corners and matching theme-color meta', () => {
+  const css = readFileSync(join(ROOT, 'assets/styles.css'), 'utf8');
+  assert.match(css, /--chrome-border:#f1f3f4/);
+  assert.match(css, /prefers-color-scheme:dark\)\{:root\{--chrome-border:#35363a\}\}/);
+  assert.match(css, /\.site-header\{[^}]*border:1px solid var\(--chrome-border\)[^}]*border-radius:var\(--chrome-radius\)[^}]*corner-shape:squircle/);
+  assert.match(css, /\.site-footer\{[^}]*border:1px solid var\(--chrome-border\)[^}]*border-radius:var\(--chrome-radius\)[^}]*corner-shape:squircle/);
+  const light = '<meta name="theme-color" content="#f1f3f4" media="(prefers-color-scheme: light)">';
+  const dark = '<meta name="theme-color" content="#35363a" media="(prefers-color-scheme: dark)">';
+  for (const name of readdirSync(ROOT).filter(n => n.endsWith('.html'))) {
+    const page = readFileSync(join(ROOT, name), 'utf8');
+    assert.ok(page.includes(light), `${name} light theme-color`);
+    assert.ok(page.includes(dark), `${name} dark theme-color`);
+    assert.ok(page.includes('styles.css?v=22'), `${name} stylesheet version`);
+  }
+  for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
+    const generator = readFileSync(join(ROOT, name), 'utf8');
+    assert.ok(generator.includes(light), `${name} light theme-color`);
+    assert.ok(generator.includes(dark), `${name} dark theme-color`);
+    assert.ok(generator.includes('styles.css?v=22'), `${name} stylesheet version`);
+  }
 });

@@ -90,10 +90,11 @@ test('copy and download regenerate current entries and release download URL', as
 test('page has matching site shell, labels, fallback and deferred local script', () => {
   const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
   assert.equal((nav.match(/<a /g) || []).length, 5);
-  assert.match(html, /styles\.css\?v=21/);
+  assert.match(html, /styles\.css\?v=22/);
   assert.match(html, /business-tools\.js\?v=1" defer><\/script>/);
   assert.match(html, /seros\.dev\/toolkit"/);
-  assert.match(html, /#1b3b6f/);
+  assert.match(html, /theme-color" content="#f1f3f4" media="\(prefers-color-scheme: light\)"/);
+  assert.match(html, /theme-color" content="#35363a" media="\(prefers-color-scheme: dark\)"/);
   assert.doesNotMatch(html, /site-tools\.css|<form id="brief-form"/);
   assert.match(html, /not an ROI estimate/);
   assert.match(html, /<noscript>/);
