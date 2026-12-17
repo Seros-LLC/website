@@ -83,13 +83,13 @@ pre{margin:0}
 .hero-ascii .a0{color:var(--line)}
 .hero-inner{position:relative;z-index:1}
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-bottom:18px}
-.hero-copy{display:flex;flex-direction:column;gap:22px;max-width:min(660px,100%);padding:clamp(16px,2.4vw,24px);border:1px solid color-mix(in oklab,var(--line) 48%,transparent);border-radius:20px;background:color-mix(in oklab,var(--surface) 90%,var(--bg))}
+.hero-copy{display:flex;flex-direction:column;gap:22px;max-width:min(660px,100%)}
 .hero h1{font-size:clamp(36px,5vw,62px);line-height:1.04;letter-spacing:-.04em}
 .hero h1 em{font-style:italic;color:var(--accent)}
 .lede{font-size:16px;color:var(--muted);max-width:52ch}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .note{font-size:13px;color:var(--muted)}
-.hero .kicker{border:1px solid color-mix(in oklab,var(--line) 48%,transparent);border-radius:999px;padding:5px 12px;background:color-mix(in oklab,var(--surface) 90%,var(--bg))}
+.hero .kicker{background:color-mix(in oklab,var(--surface) 78%,transparent);border-radius:999px;padding:4px 0}
 .motion-toggle{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 16px;font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--ink);background:color-mix(in oklab,var(--bg) 78%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 html.js-motion .motion-toggle{display:inline-flex}
 .motion-toggle:hover{color:var(--ink);border-color:var(--ink);background:var(--bg)}
@@ -99,12 +99,6 @@ html.js-motion .motion-toggle{display:inline-flex}
 .motion-toggle-icon::after{right:1px}
 .motion-toggle[aria-pressed="true"] .motion-toggle-icon::before{left:2px;top:1px;bottom:1px;width:0;height:0;background:transparent;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;border-radius:0}
 .motion-toggle[aria-pressed="true"] .motion-toggle-icon::after{display:none}
-
-/* Principles */
-.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;padding:0;list-style:none}
-.principles li{display:flex;gap:10px;align-items:baseline;padding:14px 18px;border:1px solid var(--line);border-radius:999px;font-size:13px}
-.hero .principles li{border-color:color-mix(in oklab,var(--line) 58%,transparent);background:color-mix(in oklab,var(--surface) 90%,var(--bg))}
-.principles b{font-family:var(--serif);font-weight:600;color:var(--bronze);font-size:13px;letter-spacing:.1em}
 
 /* Sections */
 .section{padding:104px 0 0}
@@ -117,16 +111,6 @@ html.js-motion .motion-toggle{display:inline-flex}
 .intro p{color:var(--muted);max-width:50ch}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:22px 4px 0;font-size:14px;color:var(--muted)}
 .foot-row .links{display:flex;gap:24px;flex-wrap:wrap}
-.hero .foot-row{margin-top:14px;padding:10px 14px;border:1px solid color-mix(in oklab,var(--line) 48%,transparent);border-radius:14px;background:color-mix(in oklab,var(--surface) 90%,var(--bg))}
-
-/* Hero frosted text boxes: static blur, semi-opaque fallback above */
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
-  .hero .kicker,.hero-copy,.hero .principles li,.hero .foot-row{
-    background:color-mix(in oklab,var(--surface) 64%,transparent);
-    -webkit-backdrop-filter:blur(6px) saturate(1.1);
-    backdrop-filter:blur(6px) saturate(1.1);
-  }
-}
 
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -327,8 +311,6 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
   .hero-bg::after{background:linear-gradient(180deg,var(--surface) 0%,color-mix(in oklab,var(--surface) 82%,transparent) 42%,transparent 78%)}
   .split-copy{position:static}
   .cards{grid-template-columns:minmax(0,1fr)}
-  .principles{grid-template-columns:minmax(0,1fr)}
-  .principles li{border-radius:var(--r)}
   .doc{grid-template-columns:minmax(0,1fr);gap:24px}
   .rail{position:static;max-height:none;padding:16px;border:1px solid var(--line);border-radius:var(--r)}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

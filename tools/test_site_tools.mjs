@@ -83,21 +83,24 @@ test('every page keeps adaptive theme-color meta and rounded page-edge border wi
     const page = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(page.includes(light), `${name} light theme-color`);
     assert.ok(page.includes(dark), `${name} dark theme-color`);
-    assert.ok(page.includes('styles.css?v=24'), `${name} stylesheet version`);
+    assert.ok(page.includes('styles.css?v=25'), `${name} stylesheet version`);
   }
   for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
     const generator = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(generator.includes(light), `${name} light theme-color`);
     assert.ok(generator.includes(dark), `${name} dark theme-color`);
-    assert.ok(generator.includes('styles.css?v=24'), `${name} stylesheet version`);
+    assert.ok(generator.includes('styles.css?v=25'), `${name} stylesheet version`);
   }
 });
 
-test('hero text boxes use a small frosted blur with webkit prefix and fallback', () => {
+test('hero omits the old principles list, hero footer row and frosted copy blur', () => {
+  const home = readFileSync(join(ROOT, 'index.html'), 'utf8');
   const css = readFileSync(join(ROOT, 'assets/styles.css'), 'utf8');
-  assert.match(css, /\.hero-copy\{[^}]*border-radius:20px[^}]*background:color-mix\(/);
-  assert.match(css, /@supports \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\)/);
-  assert.match(css, /-webkit-backdrop-filter:blur\(6px\)/);
-  assert.match(css, /backdrop-filter:blur\(6px\)/);
-  assert.match(css, /\.hero \.kicker,[^}]*\.hero-copy,[^}]*\.hero \.principles li,[^}]*\.hero \.foot-row/);
+  assert.doesNotMatch(home, /class="principles"/);
+  assert.doesNotMatch(home, /Built to move work forward/);
+  assert.doesNotMatch(home, /S \/ 01/);
+  assert.doesNotMatch(css, /\.principles\b/);
+  assert.doesNotMatch(css, /\.hero \.foot-row/);
+  assert.doesNotMatch(css, /backdrop-filter:blur\(6px\)/);
+  assert.match(css, /\.hero-copy\{display:flex;flex-direction:column;gap:22px;max-width:min\(660px,100%\)\}/);
 });
