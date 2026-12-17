@@ -66,6 +66,13 @@ test('hero motion background exposes accessible, persistent pause controls', () 
   assert.match(site, /seros-motion/);
   assert.match(site, /aria-pressed/);
   assert.match(site, /motion-paused/);
+  const heroStart = home.indexOf('<section class="hero"');
+  const heroEnd = home.indexOf('</section>', heroStart);
+  const hero = home.slice(heroStart, heroEnd);
+  assert.ok(heroStart >= 0 && heroEnd > heroStart);
+  assert.doesNotMatch(hero, /S\s*E\s*R\s*O\s*S/i);
+  assert.doesNotMatch(site, /S E R O S/);
+  assert.match(home, /class="brand-name">SEROS<\/span>/);
 });
 
 test('every page keeps adaptive theme-color meta and rounded page-edge border without panel corners', () => {

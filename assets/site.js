@@ -146,7 +146,6 @@
       for (var x2 = C - hw; x2 <= C + hw; x2++) set(x2, p, 1, null, 0.85);
       set(C - hw, p, 2, '/'); set(C + hw, p, 2, '\\');
     }
-    'S E R O S'.split('').forEach(function (ch, i) { if (ch !== ' ') set(C - 4 + i, 5, 3, ch); });
     for (var x3 = C - 33; x3 <= C + 33; x3++) { set(x3, 8, 2, '='); set(x3, 9, ((x3 - C + 99) % 6 < 2) ? 2 : 1, '|', 0.7); set(x3, 10, 2, '='); }
     set(C - 33, 9, 2, '['); set(C + 33, 9, 2, ']');
     var cols = [];
