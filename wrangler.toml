@@ -5,12 +5,11 @@ compatibility_flags = ["nodejs_compat"]
 workers_dev = false
 preview_urls = false
 
-# Website-only routes; os.seros.dev remains on its existing auth gate until separately verified.
+# Public website routes.
 routes = [
   { pattern = "seros.dev/*", zone_name = "seros.dev" },
   { pattern = "www.seros.dev/*", zone_name = "seros.dev" },
   { pattern = "dashboard.seros.dev/*", zone_name = "seros.dev" },
-  { pattern = "crm.seros.dev/*", zone_name = "seros.dev" },
 ]
 [build]
 command = "node tools/build-cloudflare-staging.mjs"

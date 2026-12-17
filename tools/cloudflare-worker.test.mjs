@@ -5,16 +5,13 @@ import config from '../vercel.json' with { type: 'json' };
 import { readFile, lstat, readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 
-test('canonical aliases preserve paths and CRM points at the replacement console', async () => {
+test('canonical aliases preserve paths', async () => {
   for (const host of ['www.seros.dev', 'dashboard.seros.dev']) {
     const response = await worker.fetch(new Request(`https://${host}/pricing?a=1`), {});
     assert.equal(response.status, 308);
     assert.equal(response.headers.get('location'), 'https://seros.dev/pricing?a=1');
     assert.equal(response.headers.get('x-frame-options'), 'DENY');
   }
-  const response = await worker.fetch(new Request('https://crm.seros.dev/old?token=private'), {});
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), 'https://os.seros.dev/clients');
 });
 
 const staticEnv = { ASSETS: { fetch: async request => new Response(new URL(request.url).pathname === '/absent' ? 'not found' : 'asset', { status: new URL(request.url).pathname === '/absent' ? 404 : 200 }) } };
@@ -58,7 +55,7 @@ test('asset build is repeatable, uses current tracked sources and excludes priva
   for (const name of actual) assert.deepEqual(await readFile(new URL(name, root)), await readFile(new URL('../' + name, import.meta.url)), name);
 });
 
-test('actual API rejects wrong method and foreign Origin before forwarding', async () => {
+test('actual API rejects wrong method and foreign Origin before sending', async () => {
   for (const apiPath of ['/api/contact', '/api/contact.mjs']) {
     assert.equal((await worker.fetch(new Request(`https://seros.dev${apiPath}`), staticEnv)).status, 405);
     const response = await worker.fetch(new Request(`https://seros.dev${apiPath}`, { method: 'POST', headers: { origin: 'https://evil.test' }, body: '{}' }), staticEnv);
@@ -67,7 +64,7 @@ test('actual API rejects wrong method and foreign Origin before forwarding', asy
   }
 });
 
-test('actual form endpoint fails closed without secret rather than serving assets', async () => {
+test('actual form endpoint fails closed without EMAIL binding rather than serving assets', async () => {
   const env = { ASSETS: { fetch: async () => new Response('asset', { status: 200 }) } };
   const r = await worker.fetch(new Request('https://seros.dev/api/contact.mjs', {
     method: 'POST', headers: { origin: 'https://seros.dev', 'content-type': 'application/json' }, body: '{}',
@@ -76,61 +73,57 @@ test('actual form endpoint fails closed without secret rather than serving asset
   assert.match((await r.json()).error, /not available/);
 });
 
-test('Worker never confirms an invalid upstream receipt, redirect or oversized upstream body', async () => {
-  const original = globalThis.fetch;
-  try {
-    for (const response of [Response.json({ ok: true, id: 'wrong' }), new Response('login', { status: 302 }), new Response('x'.repeat(3000)), Response.json({ ok: false })]) {
-      globalThis.fetch = async () => response;
-      const result = await worker.fetch(post(), { SEROS_WEBSITE_INGEST_SECRET: 's'.repeat(48) });
-      assert.equal(result.status, 503);
-      assert.match((await result.json()).error, /could not confirm receipt/);
-    }
-  } finally { globalThis.fetch = original; }
+const enquiry = { id: 'f519910f-bbd0-4931-aad9-203b0c3e6d98', name: 'Test Person', business: 'Test Studio', email: 'test@example.test', message: 'An integration test enquiry.', website: '' };
+const post = (headers = {}, body = enquiry) => new Request('https://seros.dev/api/contact.mjs', { method: 'POST', headers: { origin: 'https://seros.dev', 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+const emailEnv = (sent) => ({
+  CONTACT_EMAIL_TO: 'jrdurham54@gmail.com',
+  CONTACT_EMAIL_FROM: 'website@seros.dev',
+  EMAIL: { send: async msg => { sent.push(msg); return { messageId: 'ok' }; } },
 });
 
-test('Workers transport uses manual redirects and rejects a redirect receipt', async () => {
+test('Worker rejects malformed and oversized input without sending email', async () => {
   const original = globalThis.fetch;
-  globalThis.fetch = async (_url, options) => {
-    assert.equal(options.redirect, 'manual', 'workerd does not support redirect:error');
-    return new Response(null, { status: 302, headers: { location: 'https://example.test/login' } });
-  };
+  globalThis.fetch = async () => { throw new Error('must not call external fetch'); };
   try {
-    const response = await worker.fetch(post(), { SEROS_WEBSITE_INGEST_SECRET: 's'.repeat(48) });
-    assert.equal(response.status, 503);
-  } finally { globalThis.fetch = original; }
-});
-
-test('Worker rejects malformed and oversized input without contacting upstream', async () => {
-  const original = globalThis.fetch;
-  let calls = 0;
-  globalThis.fetch = async () => { calls++; throw new Error('must not forward'); };
-  try {
-    const env = { SEROS_WEBSITE_INGEST_SECRET: 's'.repeat(48) };
+    const sent = [];
+    const env = emailEnv(sent);
     assert.equal((await worker.fetch(post({}, { ...enquiry, email: 'bad' }), env)).status, 400);
     assert.equal((await worker.fetch(post({}, { ...enquiry, message: 'x'.repeat(25000) }), env)).status, 413);
     assert.equal((await worker.fetch(post({ 'sec-fetch-site': 'cross-site' }), env)).status, 403);
-    assert.equal(calls, 0);
+    assert.equal(sent.length, 0);
   } finally { globalThis.fetch = original; }
 });
 
-const enquiry = { id: 'f519910f-bbd0-4931-aad9-203b0c3e6d98', name: 'Test Person', business: 'Test Studio', email: 'test@example.test', message: 'An integration test enquiry.', website: '' };
-const post = (headers = {}, body = enquiry) => new Request('https://seros.dev/api/contact.mjs', { method: 'POST', headers: { origin: 'https://seros.dev', 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
-
-test('distinct bindings do not reuse an earlier environment; only Cloudflare IP affects client hash', async () => {
+test('distinct bindings do not reuse an earlier environment', async () => {
   const original = globalThis.fetch;
-  const clients = [];
-  globalThis.fetch = async (_url, options) => { clients.push(options.headers['x-seros-website-client']); return Response.json({ ok: true, id: enquiry.id }, { status: 201 }); };
+  globalThis.fetch = async () => { throw new Error('must not call external fetch'); };
   try {
-    const env = { SEROS_WEBSITE_INGEST_SECRET: 's'.repeat(48) };
-    assert.equal((await worker.fetch(post({ 'cf-connecting-ip': '192.0.2.1', 'x-forwarded-for': 'evil' }), env)).status, 201);
-    assert.equal((await worker.fetch(post({ 'cf-connecting-ip': '192.0.2.1', 'x-forwarded-for': 'other' }), env)).status, 201);
-    assert.equal(clients[0], clients[1]);
-    await worker.fetch(post({ 'x-forwarded-for': '192.0.2.1' }), env);
-    await worker.fetch(post({ 'x-forwarded-for': '192.0.2.2' }), env);
-    assert.equal(clients[2], clients[3], 'missing CF header must never fall back to spoofed forwarded headers');
-    for (let i = 0; i < 8; i++) assert.equal((await worker.fetch(post({ 'cf-connecting-ip': '192.0.2.1' }), env)).status, 201);
-    assert.equal((await worker.fetch(post({ 'cf-connecting-ip': '192.0.2.1' }), env)).status, 429, 'handler rate limit must persist');
+    const sentA = [];
+    const sentB = [];
+    assert.equal((await worker.fetch(post({ 'cf-connecting-ip': '192.0.2.1' }), emailEnv(sentA))).status, 201);
+    assert.equal((await worker.fetch(post({ 'cf-connecting-ip': '192.0.2.1' }), emailEnv(sentB))).status, 201);
+    assert.equal(sentA.length, 1);
+    assert.equal(sentB.length, 1);
   } finally { globalThis.fetch = original; }
+});
+
+test('only Cloudflare IP affects the rate-limit bucket', async () => {
+  const forwarded = ['192.0.2.1', '198.51.100.9'];
+  const sent = [];
+  const env = emailEnv(sent);
+  for (let o = 0; o < 10; o++) {
+    const response = await worker.fetch(post({ 'cf-connecting-ip': '203.0.113.5', 'x-forwarded-for': forwarded[o % 2] }), env);
+    assert.ok([200, 201].includes(response.status), `attempt ${o + 1}`);
+  }
+  assert.equal((await worker.fetch(post({ 'cf-connecting-ip': '203.0.113.5', 'x-forwarded-for': forwarded[0] }), env)).status, 429, 'handler rate limit must persist and ignore forwarding headers');
+
+  const sentUnknown = [];
+  const envUnknown = emailEnv(sentUnknown);
+  for (let o = 0; o < 10; o++) {
+    const response = await worker.fetch(post({ 'x-forwarded-for': forwarded[o % 2] }), envUnknown);
+    assert.ok([200, 201].includes(response.status), `unknown attempt ${o + 1}`);
+  }
+  assert.equal((await worker.fetch(post({ 'x-forwarded-for': '192.0.2.200' }), envUnknown)).status, 429, 'missing CF header must never fall back to forwarding headers');
 });
 
 test('Worker delivers enquiry via EMAIL binding without calling external fetch', async () => {
@@ -138,12 +131,7 @@ test('Worker delivers enquiry via EMAIL binding without calling external fetch',
   globalThis.fetch = async () => { throw new Error('must not call external fetch in EMAIL mode'); };
   try {
     const sent = [];
-    const env = {
-      SEROS_WEBSITE_INGEST_SECRET: 's'.repeat(48),
-      CONTACT_EMAIL_TO: 'jrdurham54@gmail.com',
-      CONTACT_EMAIL_FROM: 'website@seros.dev',
-      EMAIL: { send: async msg => { sent.push(msg); return { messageId: 'ok' }; } },
-    };
+    const env = emailEnv(sent);
     const response = await worker.fetch(new Request('https://seros.dev/api/contact', {
       method: 'POST',
       headers: { origin: 'https://seros.dev', 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.7' },

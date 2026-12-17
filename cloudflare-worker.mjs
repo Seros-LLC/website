@@ -21,11 +21,10 @@ function secure(response, path) {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-// Former Vercel aliases. www/dashboard were 308s to the apex; the retired CRM now lives in SerosOS.
+// Former Vercel aliases. www and dashboard permanently redirect to the apex.
 const HOST_REDIRECTS = new Map([
   ['www.seros.dev', { origin: 'https://seros.dev', status: 308, keepPath: true }],
   ['dashboard.seros.dev', { origin: 'https://seros.dev', status: 308, keepPath: true }],
-  ['crm.seros.dev', { origin: 'https://os.seros.dev', status: 302, keepPath: false, path: '/clients' }],
 ]);
 
 export default {
@@ -38,18 +37,7 @@ export default {
     }
     let response;
     if (url.pathname === '/api/contact' || url.pathname === '/api/contact.mjs') {
-      // Retain warm-isolate throttles without retaining another environment's credentials.
-      // workerd supports manual, not redirect:error. The shared handler accepts
-      // only a 200/201 receipt, so redirects remain rejected without following them.
-    if (!handlers.has(env)) handlers.set(env, createContactHandler({
-      env, getClientIp,
-      fetch: (target, options) => {
-        if (env.OS_PROXY) {
-          return env.OS_PROXY.fetch(target, { ...options, redirect: 'manual' });
-        }
-        return globalThis.fetch(target, { ...options, redirect: 'manual' });
-      },
-    }));
+      if (!handlers.has(env)) handlers.set(env, createContactHandler({ env, getClientIp }));
       response = await handlers.get(env)(request);
     } else {
       const redirect = redirects.find(route => route.pattern.test(url.pathname));

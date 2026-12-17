@@ -6,7 +6,7 @@
 
 Static HTML source for [seros.dev](https://seros.dev), the public web presence for Seros, LLC (AI and agentic consulting). There is no framework, no runtime bundle, and no client-side build step for the marketing pages. Legal pages are generated from Markdown sources in the private `legal` repository so there is one authoritative source.
 
-> **Status (16 December 2026):** SerosOS is retired. `seros.dev` remains live.
+> **Status (16 December 2026):** `seros.dev` remains live.
 
 ## Layout
 
@@ -68,7 +68,7 @@ After deploy, check the live page: `curl -sS -o /dev/null -w '%{http_code}' http
 
 ## Contact enquiry form
 
-`contact.html` keeps the email option and provides a same-origin form handled by `api/contact.mjs`. The production route is `POST /api/contact` through the Cloudflare Worker. See `CLOUDFLARE.md` for current deployment, runtime bindings and environment rules. The former SerosOS ingest endpoint is retired (16 December 2026); do not configure or describe new use of it. Never put secrets in HTML or assets.
+`contact.html` keeps the email option and provides a same-origin form handled by `api/contact.mjs`. The production route is `POST /api/contact` through the Cloudflare Worker. Delivery uses the Cloudflare Email binding configured in `wrangler.toml` (`EMAIL`, `CONTACT_EMAIL_TO`, `CONTACT_EMAIL_FROM`). No ingest secret or endpoint is required. See `CLOUDFLARE.md` for deployment and runtime details. Never put secrets in HTML or assets.
 
 Contact-only checks never submit real data:
 
