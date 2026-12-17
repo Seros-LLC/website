@@ -74,6 +74,7 @@ test('every page keeps adaptive theme-color meta and rounded page-edge border wi
   assert.match(css, /prefers-color-scheme:dark\)\{:root\{--chrome-border:#35363a\}\}/);
   assert.match(css, /html\{[^}]*background:var\(--chrome-border\)/);
   assert.match(css, /body\{[^}]*padding:var\(--chrome-radius\) 0[^}]*border-top-color:var\(--chrome-border\)[^}]*border-bottom-color:var\(--chrome-border\)[^}]*border-radius:var\(--chrome-radius\)[^}]*corner-shape:squircle/);
+  assert.match(css, /body::after\{content:""\;position:fixed;inset:0;z-index:130;pointer-events:none;border:1px solid transparent;border-top-color:var\(--chrome-border\);border-bottom-color:var\(--chrome-border\);border-radius:var\(--chrome-radius\);corner-shape:squircle;box-shadow:0 0 0 100vmax var\(--chrome-border\)\}/);
   assert.match(css, /\.site-header\{position:sticky;top:0;[^}]*(?!border-radius)/);
   assert.doesNotMatch(css, /\.site-header\{[^}]*(border-radius|corner-shape)/);
   assert.doesNotMatch(css, /\.site-footer\{[^}]*(border-radius|corner-shape)/);
@@ -83,13 +84,13 @@ test('every page keeps adaptive theme-color meta and rounded page-edge border wi
     const page = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(page.includes(light), `${name} light theme-color`);
     assert.ok(page.includes(dark), `${name} dark theme-color`);
-    assert.ok(page.includes('styles.css?v=26'), `${name} stylesheet version`);
+    assert.ok(page.includes('styles.css?v=27'), `${name} stylesheet version`);
   }
   for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
     const generator = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(generator.includes(light), `${name} light theme-color`);
     assert.ok(generator.includes(dark), `${name} dark theme-color`);
-    assert.ok(generator.includes('styles.css?v=26'), `${name} stylesheet version`);
+    assert.ok(generator.includes('styles.css?v=27'), `${name} stylesheet version`);
   }
 });
 
