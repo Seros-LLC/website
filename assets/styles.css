@@ -56,6 +56,13 @@ pre{margin:0}
 .nav a.nav-cta{background:var(--accent);color:var(--accent-ink);margin-left:6px;white-space:nowrap}
 .nav a.nav-cta:hover{background:var(--ink)}
 .nav a.nav-cta[aria-current="page"]{background:var(--ink);color:var(--accent-ink)}
+.nav-toggle{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:color-mix(in oklab,var(--surface) 60%,transparent);color:var(--ink);font:500 12px/1.2 var(--mono);letter-spacing:.04em;cursor:pointer;transition:background .2s,border-color .2s}
+.nav-toggle:hover{background:var(--surface);border-color:var(--ink)}
+.nav-toggle-icon{position:relative;display:inline-block;width:14px;height:10px;flex:none;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.nav-toggle-icon::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid currentColor;transform:translateY(-50%)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon{border-color:transparent}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid currentColor;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after{transform:rotate(-45deg)}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 14px/1.2 var(--mono);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s,border-color .25s}
@@ -228,6 +235,9 @@ legend{padding:0}
 .rail a:hover{color:var(--ink)}
 .rail a.is-active{color:var(--accent);border-left-color:var(--accent)}
 .rail ol ol{border-left:0;padding-left:12px}
+.rail-toggle{display:none}
+.rail-toggle-icon{width:8px;height:8px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.rail-toggle[aria-expanded="true"] .rail-toggle-icon{transform:rotate(-135deg)}
 .prose{max-width:74ch;display:flex;flex-direction:column;gap:18px}
 .prose > section{display:flex;flex-direction:column;gap:16px;padding-top:12px}
 .prose > section + section{margin-top:40px;padding-top:40px;border-top:1px solid var(--line-soft)}
@@ -328,8 +338,42 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
   .nav{width:100%;flex-wrap:wrap;gap:4px 6px;padding-bottom:4px}
   .nav a{flex:none;min-height:44px;padding:6px 10px;font-size:12px;display:inline-flex;align-items:center}
   .nav a.nav-cta{margin-left:0}
-  .stages{font-size:10px}
   .term-actions .hint{display:none}
+}
+@media (max-width:900px){
+  .brand{min-height:44px}
+  .site-header .wrap{gap:10px 16px;min-height:60px;padding-top:6px;padding-bottom:6px}
+  html.js-nav .site-header .wrap{position:relative;flex-wrap:nowrap}
+  html.js-nav .nav-toggle{display:inline-flex}
+  html.js-nav .nav{display:none;position:absolute;left:0;right:0;top:100%;width:auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;padding:10px 24px 16px;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 20px 34px -24px rgba(20,34,59,.45);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
+  html.js-nav .nav.is-open{display:flex}
+  html.js-nav .nav a{flex:none;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;font-size:14px}
+  html.js-nav .nav a.nav-cta{margin:4px 0 0;justify-content:center;white-space:normal}
+  .link-arrow{min-height:44px}
+  .chip{min-height:44px;padding:10px 14px;font-size:13px}
+  .btn-sm{min-height:44px;padding:10px 16px}
+  .btn .k{font-size:12px}
+  details summary{display:flex;align-items:center;min-height:44px}
+  .skip{display:inline-flex;align-items:center;min-height:44px}
+  .site-footer{margin-top:80px}
+  .foot-grid{gap:24px 20px;padding-top:34px;padding-bottom:20px}
+  .foot-grid .col{gap:0}
+  .foot-grid .col a{display:inline-flex;align-items:center;min-height:44px}
+  .foot-label{padding:8px 0 2px}
+  .foot-blurb{margin-top:2px}
+  .foot-fine{padding-bottom:28px}
+  .foot-fine a{display:inline-flex;align-items:center;min-height:44px}
+  .stages{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+  .pb-tag{font-size:12px}
+  .pb-option input,.fit-check input{font-size:16px}
+  .record pre{overflow-x:auto;min-height:0;max-width:100%;padding-bottom:4px;font-size:12px;scrollbar-width:thin}
+  .pipe{font-size:clamp(8px,2.2vw,12px)}
+  .rail-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:12px 16px;border:0;background:transparent;color:var(--bronze);font:500 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:left;cursor:pointer;border-radius:var(--r)}
+  html.js-rail .rail{padding:0}
+  html.js-rail .rail > p{display:none}
+  html.js-rail .rail > ol{display:none;padding:8px 16px 16px;border-left:0}
+  html.js-rail .rail.rail-open > ol{display:flex}
+  .rail a{display:flex;align-items:center;min-height:44px;padding:10px 12px}
 }
 /* Hero art fits the panel: safe inset on wide panels, height crop on narrow ones. */
 @supports (font-size:1cqw){

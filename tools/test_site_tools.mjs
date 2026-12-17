@@ -91,13 +91,15 @@ test('every page keeps adaptive theme-color meta and rounded page-edge border wi
     const page = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(page.includes(light), `${name} light theme-color`);
     assert.ok(page.includes(dark), `${name} dark theme-color`);
-    assert.ok(page.includes('styles.css?v=27'), `${name} stylesheet version`);
+    assert.ok(page.includes('styles.css?v=28'), `${name} stylesheet version`);
+    assert.ok(page.includes('site.js?v=4'), `${name} site script version`);
   }
   for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
     const generator = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(generator.includes(light), `${name} light theme-color`);
     assert.ok(generator.includes(dark), `${name} dark theme-color`);
-    assert.ok(generator.includes('styles.css?v=27'), `${name} stylesheet version`);
+    assert.ok(generator.includes('styles.css?v=28'), `${name} stylesheet version`);
+    assert.ok(generator.includes('site.js?v=4'), `${name} site script version`);
   }
 });
 
@@ -114,4 +116,21 @@ test('hero omits the old principles list, hero footer row and frosted copy blur'
   assert.match(css, /\.hero-bg\{[^}]*container-type:size\}/);
   assert.match(css, /@supports \(font-size:1cqw\)\{\s*\.hero-ascii\{font-size:min\(calc\(\(100cqw - 64px\) \* \.02252\),calc\(\(100cqh - 64px\) \* \.03284\)\)\}/);
   assert.match(css, /@media \(max-width:640px\)\{\s*\.hero-ascii\{[^}]*font-size:calc\(\(100cqh - 64px\) \* \.03284\)/);
+});
+
+test('mobile navigation and on-page rail expose accessible disclosure controls', () => {
+  const site = readFileSync(join(ROOT, 'assets/site.js'), 'utf8');
+  const css = readFileSync(join(ROOT, 'assets/styles.css'), 'utf8');
+  assert.match(site, /className = 'nav-toggle'/);
+  assert.match(site, /aria-expanded/);
+  assert.match(site, /aria-controls/);
+  assert.match(site, /setOpen/);
+  assert.match(site, /Escape/);
+  assert.match(site, /className = 'rail-toggle'/);
+  assert.match(css, /@media \(max-width:900px\)\{/);
+  assert.match(css, /html\.js-nav \.nav-toggle\{display:inline-flex\}/);
+  assert.match(css, /html\.js-nav \.nav\.is-open\{display:flex\}/);
+  assert.match(css, /html\.js-rail \.rail\.rail-open > ol\{display:flex\}/);
+  assert.match(css, /\.chip\{min-height:44px/);
+  assert.match(css, /\.foot-grid \.col a\{[^}]*min-height:44px/);
 });
