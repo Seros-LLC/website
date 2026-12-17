@@ -13,7 +13,7 @@ remains as rollback.
 Worker. The handler validates the same-origin request, checks the honeypot, limits size
 and rate, then sends the enquiry through the Cloudflare Email Service binding `EMAIL`.
 `wrangler.toml` sets `CONTACT_EMAIL_TO`, `CONTACT_EMAIL_FROM`, and the `send_email`
-binding for `website@seros.dev` to `jrdurham54@gmail.com`.
+binding for `website@seros.dev` to `team@seros.dev`.
 
 No shared secret or external ingestion endpoint is required. If the `EMAIL` binding or
 recipient is not configured, the endpoint fails closed with 503 and asks the visitor to

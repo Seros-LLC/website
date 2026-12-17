@@ -11,7 +11,7 @@ function request(body = data, headers = {}) {
 }
 function emailEnv(sent, overrides = {}) {
   return {
-    CONTACT_EMAIL_TO: 'jrdurham54@gmail.com',
+    CONTACT_EMAIL_TO: 'team@seros.dev',
     CONTACT_EMAIL_FROM: 'website@seros.dev',
     EMAIL: { send: async (msg) => { sent.push(msg); return { messageId: '<msg-1@seros.dev>' }; } },
     ...overrides,
@@ -33,7 +33,7 @@ test('refuses foreign or missing origin, honeypot, invalid fields and oversized 
 
 test('fails closed when Email delivery is not configured', async () => {
   assert.equal((await createContactHandler({ env: {} })(request())).status, 503);
-  const noBinding = createContactHandler({ env: { CONTACT_EMAIL_TO: 'jrdurham54@gmail.com' } });
+  const noBinding = createContactHandler({ env: { CONTACT_EMAIL_TO: 'team@seros.dev' } });
   assert.equal((await noBinding(request())).status, 503);
   const noTo = createContactHandler({ env: { EMAIL: { send: async () => ({ messageId: '1' }) } } });
   assert.equal((await noTo(request())).status, 503);
@@ -79,7 +79,7 @@ test('delivers a valid enquiry via Cloudflare Email Service without external fet
     assert.equal(first.status, 201);
     assert.deepEqual(await first.json(), { ok: true, id: data.id });
     assert.equal(sent.length, 1);
-    assert.equal(sent[0].to, 'jrdurham54@gmail.com');
+    assert.equal(sent[0].to, 'team@seros.dev');
     assert.deepEqual(sent[0].from, { email: 'website@seros.dev', name: 'Seros Website' });
     assert.deepEqual(sent[0].replyTo, { email: 'alex@example.test', name: 'Alex Taylor' });
     assert.match(sent[0].subject, /Example Studio/);
@@ -95,7 +95,7 @@ test('delivers a valid enquiry via Cloudflare Email Service without external fet
 test('Email Service mode fails closed when send throws', async () => {
   const failing = createContactHandler({
     env: {
-      CONTACT_EMAIL_TO: 'jrdurham54@gmail.com',
+      CONTACT_EMAIL_TO: 'team@seros.dev',
       EMAIL: { send: async () => { throw new Error('smtp down'); } },
     },
   });

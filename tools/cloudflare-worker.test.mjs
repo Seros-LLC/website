@@ -76,7 +76,7 @@ test('actual form endpoint fails closed without EMAIL binding rather than servin
 const enquiry = { id: 'f519910f-bbd0-4931-aad9-203b0c3e6d98', name: 'Test Person', business: 'Test Studio', email: 'test@example.test', message: 'An integration test enquiry.', website: '' };
 const post = (headers = {}, body = enquiry) => new Request('https://seros.dev/api/contact.mjs', { method: 'POST', headers: { origin: 'https://seros.dev', 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
 const emailEnv = (sent) => ({
-  CONTACT_EMAIL_TO: 'jrdurham54@gmail.com',
+  CONTACT_EMAIL_TO: 'team@seros.dev',
   CONTACT_EMAIL_FROM: 'website@seros.dev',
   EMAIL: { send: async msg => { sent.push(msg); return { messageId: 'ok' }; } },
 });
@@ -140,6 +140,6 @@ test('Worker delivers enquiry via EMAIL binding without calling external fetch',
     assert.equal(response.status, 201);
     assert.deepEqual(await response.json(), { ok: true, id: enquiry.id });
     assert.equal(sent.length, 1);
-    assert.equal(sent[0].to, 'jrdurham54@gmail.com');
+    assert.equal(sent[0].to, 'team@seros.dev');
   } finally { globalThis.fetch = original; }
 });
