@@ -80,12 +80,21 @@ test('every page carries adaptive chrome borders, rounded corners and matching t
     const page = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(page.includes(light), `${name} light theme-color`);
     assert.ok(page.includes(dark), `${name} dark theme-color`);
-    assert.ok(page.includes('styles.css?v=22'), `${name} stylesheet version`);
+    assert.ok(page.includes('styles.css?v=23'), `${name} stylesheet version`);
   }
   for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
     const generator = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(generator.includes(light), `${name} light theme-color`);
     assert.ok(generator.includes(dark), `${name} dark theme-color`);
-    assert.ok(generator.includes('styles.css?v=22'), `${name} stylesheet version`);
+    assert.ok(generator.includes('styles.css?v=23'), `${name} stylesheet version`);
   }
+});
+
+test('hero text boxes use a small frosted blur with webkit prefix and fallback', () => {
+  const css = readFileSync(join(ROOT, 'assets/styles.css'), 'utf8');
+  assert.match(css, /\.hero-copy\{[^}]*border-radius:20px[^}]*background:color-mix\(/);
+  assert.match(css, /@supports \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\)/);
+  assert.match(css, /-webkit-backdrop-filter:blur\(6px\)/);
+  assert.match(css, /backdrop-filter:blur\(6px\)/);
+  assert.match(css, /\.hero \.kicker,[^}]*\.hero-copy,[^}]*\.hero \.principles li,[^}]*\.hero \.foot-row/);
 });
