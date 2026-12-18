@@ -56,7 +56,7 @@ Bump `styles.css?v=N` in every HTML file **and** in `tools/build.py` together. O
 
 ## Design system
 
-`assets/styles.css` (`:root`) is the source of truth, and `DESIGN.md` describes the intent. The current **Imperium** system uses a parchment ground (`#f4f0e6`), warm surfaces (`#ebe5d6`), navy ink (`#14223b`), navy accent (`#1b3b6f`), bronze rules and focus (`#845a1b`), and muted text (`#4f5a6b`). Headings and wordmark use self-hosted Cinzel; body copy, navigation and labels use self-hosted Plex Mono; ASCII panels use JetBrains Mono. The hero uses its local ASCII engraving as an interactive, rounded background with a visible pause/play accessibility toggle that remembers its choice and respects reduced motion; the Discobolus engraving remains the icon and original art. No stock photography, invented client proof or certifications. The header stays in document flow and every navigation route remains available on small screens.
+`assets/styles.css` (`:root`) is the source of truth, and `DESIGN.md` describes the intent. The current **Imperium** system uses a parchment ground (`#f4f0e6`), warm surfaces (`#ebe5d6`), navy ink (`#14223b`), navy accent (`#1b3b6f`), bronze rules and focus (`#845a1b`), and muted text (`#4f5a6b`). Headings and wordmark use self-hosted Cinzel; body copy, navigation and labels use self-hosted Plex Mono; ASCII panels use JetBrains Mono. The hero uses its local ASCII engraving as an interactive, rounded background that respects reduced motion; the Discobolus engraving remains the icon and original art. No stock photography, invented client proof or certifications. The header stays in document flow and every navigation route remains available on small screens.
 
 ## Deploy
 
@@ -82,13 +82,12 @@ They include a loopback HTTP harness for the real exported handler and a retry b
 
 The Imperium direction keeps the editorial layout and uses parchment, navy ink and bronze rules with a local ASCII engraving. Open `/` for the visual system and `/toolkit` for optional business planning helpers. Nothing is deployed automatically by editing locally.
 
-Design scope: `docs/roman-ascii-design.md`. Motion has an explicit pause control, reduced-motion support and an original-image fallback. Tool entries are not sent to a server or written to persistent storage.
+Design scope: `docs/roman-ascii-design.md`. Motion respects reduced motion and has an original-image fallback. Tool entries are not sent to a server or written to persistent storage.
 
 Additional checks:
 
 ```bash
 node --test tools/test_business_tools.mjs
-node tools/test_roman_browser.mjs
 node tools/test_toolkit_browser.mjs
 ```
 

@@ -90,7 +90,7 @@ pre{margin:0}
 .hero-ascii .a2{color:var(--bronze)}
 .hero-ascii .a0{color:var(--line)}
 .hero-inner{position:relative;z-index:1}
-.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-bottom:18px}
+.hero-inner>.kicker{margin-bottom:18px}
 .hero-copy{display:flex;flex-direction:column;gap:22px;max-width:min(660px,100%)}
 .hero h1{font-size:clamp(36px,5vw,62px);line-height:1.04;letter-spacing:-.04em}
 .hero h1 em{font-style:italic;color:var(--accent)}
@@ -98,16 +98,6 @@ pre{margin:0}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .note{font-size:13px;color:var(--muted)}
 .hero .kicker{background:color-mix(in oklab,var(--surface) 78%,transparent);border-radius:999px;padding:4px 0}
-.motion-toggle{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 16px;font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--ink);background:color-mix(in oklab,var(--bg) 78%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-html.js-motion .motion-toggle{display:inline-flex}
-.motion-toggle:hover{color:var(--ink);border-color:var(--ink);background:var(--bg)}
-.motion-toggle-icon{position:relative;display:inline-block;width:10px;height:12px;flex:none}
-.motion-toggle-icon::before,.motion-toggle-icon::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:currentColor;border-radius:1px}
-.motion-toggle-icon::before{left:1px}
-.motion-toggle-icon::after{right:1px}
-.motion-toggle[aria-pressed="true"] .motion-toggle-icon::before{left:2px;top:1px;bottom:1px;width:0;height:0;background:transparent;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;border-radius:0}
-.motion-toggle[aria-pressed="true"] .motion-toggle-icon::after{display:none}
-
 /* Sections */
 .section{padding:104px 0 0}
 .section-head{display:flex;align-items:center;gap:16px;margin-bottom:32px;font-size:13px;color:var(--muted)}
@@ -391,4 +381,4 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
   .js .rv,.js .rv-rule{opacity:1;transform:none}
 }
 @media (forced-colors:active){.btn,.chip,.card{border:1px solid CanvasText}}
-@media print{.site-header,.site-footer,.hero-bg,.motion-toggle,.progress,.wave,body::after{display:none}body{background:#fff}}
+@media print{.site-header,.site-footer,.hero-bg,.progress,.wave,body::after{display:none}body{background:#fff}}

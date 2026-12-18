@@ -1,47 +1,16 @@
 /* Seros site behaviour. Local only: no storage of form data, no third-party requests.
-   Decorative ASCII is aria-hidden and stops for reduced motion, hidden tabs and the pause toggle. */
+   Decorative ASCII is aria-hidden and stops for reduced motion and hidden tabs. */
 (function () {
   'use strict';
   var root = document.documentElement;
   root.classList.add('js');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  var MOTION_KEY = 'seros-motion';
-  function readMotion() {
-    try {
-      var value = localStorage.getItem(MOTION_KEY);
-      return value === 'paused' || value === 'running' ? value : null;
-    } catch (_) { return null; }
+  var still = function () { return reduced.matches || document.hidden; };
+  function syncReducedMotion() {
+    root.classList.toggle('motion-paused', reduced.matches);
   }
-  function saveMotion(value) {
-    try { localStorage.setItem(MOTION_KEY, value); } catch (_) {}
-  }
-  var userChoice = readMotion();
-  var paused = userChoice ? userChoice === 'paused' : reduced.matches;
-  var still = function () { return paused || document.hidden; };
-  function syncMotion() {
-    root.classList.toggle('motion-paused', paused);
-    [].slice.call(document.querySelectorAll('[data-motion-toggle]')).forEach(function (tog) {
-      tog.setAttribute('aria-pressed', String(paused));
-      tog.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
-      var label = tog.querySelector('[data-motion-label]');
-      if (label) label.textContent = paused ? 'Play motion' : 'Pause motion';
-    });
-  }
-  [].slice.call(document.querySelectorAll('[data-motion-toggle]')).forEach(function (tog) {
-    tog.addEventListener('click', function () {
-      paused = !paused;
-      userChoice = paused ? 'paused' : 'running';
-      saveMotion(userChoice);
-      syncMotion();
-    });
-  });
-  reduced.addEventListener('change', function () {
-    if (userChoice) return;
-    paused = reduced.matches;
-    syncMotion();
-  });
-  syncMotion();
-  if (document.querySelector('[data-motion-toggle]')) root.classList.add('js-motion');
+  reduced.addEventListener('change', syncReducedMotion);
+  syncReducedMotion();
   var NUM = 'IVXLCDM';
   var pick = function (s) { return s[(Math.random() * s.length) | 0]; };
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };

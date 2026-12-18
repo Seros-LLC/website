@@ -54,18 +54,24 @@ test('homepage and package page expose accessible, progressive-enhancement hooks
   assert.match(packages, /Nothing you select here is sent or stored/);
 });
 
-test('hero motion background exposes accessible, persistent pause controls', () => {
+test('hero motion background has no visible pause button and respects reduced motion', () => {
   const home = readFileSync(join(ROOT, 'index.html'), 'utf8');
   const site = readFileSync(join(ROOT, 'assets/site.js'), 'utf8');
+  const css = readFileSync(join(ROOT, 'assets/styles.css'), 'utf8');
   assert.match(home, /<section class="hero" data-temple/);
   assert.match(home, /class="hero-bg" aria-hidden="true"/);
   assert.match(home, /class="[^"]*hero-ascii[^"]*" data-ascii aria-hidden="true"/);
-  assert.match(home, /data-motion-toggle[^>]*aria-pressed="false"[^>]*aria-label="Pause background animation"/);
+  assert.doesNotMatch(home, /data-motion-toggle|motion-toggle|Pause motion|Play motion|Resume motion|hero-top/);
   assert.match(site, /prefers-reduced-motion/);
-  assert.match(site, /localStorage/);
-  assert.match(site, /seros-motion/);
-  assert.match(site, /aria-pressed/);
+  assert.match(site, /reduced\.matches \|\| document\.hidden/);
   assert.match(site, /motion-paused/);
+  assert.match(site, /pointermove/);
+  assert.match(site, /pointerdown/);
+  assert.match(site, /ripples\.push/);
+  assert.match(site, /requestAnimationFrame/);
+  assert.doesNotMatch(site, /data-motion-toggle|motion-toggle|seros-motion|localStorage|js-motion/);
+  assert.doesNotMatch(css, /\.motion-toggle\b|js-motion/);
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{[\s\S]*?animation:none!important/);
   const heroStart = home.indexOf('<section class="hero"');
   const heroEnd = home.indexOf('</section>', heroStart);
   const hero = home.slice(heroStart, heroEnd);
@@ -91,15 +97,15 @@ test('every page keeps adaptive theme-color meta and rounded page-edge border wi
     const page = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(page.includes(light), `${name} light theme-color`);
     assert.ok(page.includes(dark), `${name} dark theme-color`);
-    assert.ok(page.includes('styles.css?v=29'), `${name} stylesheet version`);
-    assert.ok(page.includes('site.js?v=4'), `${name} site script version`);
+    assert.ok(page.includes('styles.css?v=30'), `${name} stylesheet version`);
+    assert.ok(page.includes('site.js?v=5'), `${name} site script version`);
   }
   for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
     const generator = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(generator.includes(light), `${name} light theme-color`);
     assert.ok(generator.includes(dark), `${name} dark theme-color`);
-    assert.ok(generator.includes('styles.css?v=29'), `${name} stylesheet version`);
-    assert.ok(generator.includes('site.js?v=4'), `${name} site script version`);
+    assert.ok(generator.includes('styles.css?v=30'), `${name} stylesheet version`);
+    assert.ok(generator.includes('site.js?v=5'), `${name} site script version`);
   }
 });
 

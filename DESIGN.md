@@ -36,7 +36,7 @@ The Imperium system keeps the editorial layout and uses the ancient Roman ASCII 
 - Monospace headings and body copy, with Cinzel reserved for the wordmark, Roman numerals and classical labels.
 - Small monospace section numbers and record labels, never dashboard ornament.
 - Fine inscription rules, an arched sculpture frame, restrained shadows.
-- The real engraving becomes a local ASCII sculpture with slow orbital motion, pause/resume and reduced-motion support. The original engraving remains the site icon and fallback.
+- The real engraving becomes a local ASCII sculpture with slow orbital motion and reduced-motion support. The original engraving remains the site icon and fallback.
 - No stock imagery, invented customer logos, fabricated metrics or testimonials.
 
 `assets/styles.css` is the token source of truth. Supporting aliases remain for the package builder. Do not reintroduce cascades of historical overrides.
@@ -56,7 +56,7 @@ The Imperium system keeps the editorial layout and uses the ancient Roman ASCII 
 - Body line-height 1.65. Use 16px or larger for main mobile prose. Supporting metadata may be smaller, but remains high contrast.
 - Semantic links for navigation and native buttons for state changes.
 - One primary action per local context. The contact page offers both email and a same-origin form; neither sends marketing subscriptions.
-- The hero ASCII engraving is an interactive background layer behind the copy. Decorative motion pauses offscreen, on hidden tabs or by user control. The visible pause/play accessibility toggle uses `aria-pressed`, remembers its state in localStorage, and defaults to paused under reduced motion. Main copy never moves.
+- The hero ASCII engraving is an interactive background layer behind the copy. Decorative motion pauses offscreen, on hidden tabs and under reduced motion. Main copy never moves.
 - Focus is bronze (`#845a1b`) on light surfaces. Never remove outlines.
 
 ## Demonstration

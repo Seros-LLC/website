@@ -1,5 +1,5 @@
 /* Decorative interactions. Local only, no storage, no network. Everything is
-   aria-hidden or purely visual, and stops for reduced motion or the pause toggle. */
+   aria-hidden or purely visual, and stops for reduced motion. */
 (function () {
   'use strict';
   const root = document.documentElement;
