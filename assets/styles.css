@@ -329,7 +329,6 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
   .band{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
-  :root{--chrome-radius:14px}
   .process li{grid-template-columns:48px minmax(0,1fr)}
   .process li p,.process li .tag{grid-column:2}
   .fields,.cards-2,.offer-list,.filters,.offer-controls{grid-template-columns:minmax(0,1fr)}
@@ -341,6 +340,9 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
   .term-actions .hint{display:none}
 }
 @media (max-width:900px){
+  html{background:var(--bg)}
+  body{padding:0;border:0;border-radius:0}
+  body::after{display:none}
   .brand{min-height:44px}
   .site-header .wrap{gap:10px 16px;min-height:60px;padding-top:6px;padding-bottom:6px}
   html.js-nav .site-header .wrap{position:relative;flex-wrap:nowrap}

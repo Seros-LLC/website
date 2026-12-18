@@ -91,16 +91,28 @@ test('every page keeps adaptive theme-color meta and rounded page-edge border wi
     const page = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(page.includes(light), `${name} light theme-color`);
     assert.ok(page.includes(dark), `${name} dark theme-color`);
-    assert.ok(page.includes('styles.css?v=28'), `${name} stylesheet version`);
+    assert.ok(page.includes('styles.css?v=29'), `${name} stylesheet version`);
     assert.ok(page.includes('site.js?v=4'), `${name} site script version`);
   }
   for (const name of ['tools/build.py', 'tools/build_offerings.py']) {
     const generator = readFileSync(join(ROOT, name), 'utf8');
     assert.ok(generator.includes(light), `${name} light theme-color`);
     assert.ok(generator.includes(dark), `${name} dark theme-color`);
-    assert.ok(generator.includes('styles.css?v=28'), `${name} stylesheet version`);
+    assert.ok(generator.includes('styles.css?v=29'), `${name} stylesheet version`);
     assert.ok(generator.includes('site.js?v=4'), `${name} site script version`);
   }
+});
+
+test('mobile removes the rounded page-edge frame while desktop keeps it', () => {
+  const css = readFileSync(join(ROOT, 'assets/styles.css'), 'utf8');
+  const start = css.indexOf('@media (max-width:900px){');
+  assert.ok(start >= 0, 'mobile breakpoint exists');
+  const mobile = css.slice(start, css.indexOf('\n}', start));
+  assert.match(mobile, /html\{background:var\(--bg\)\}/);
+  assert.match(mobile, /body\{padding:0;border:0;border-radius:0\}/);
+  assert.match(mobile, /body::after\{display:none\}/);
+  assert.match(css, /@media \(max-width:720px\)\{\s*\.process/);
+  assert.doesNotMatch(css, /--chrome-radius:14px/);
 });
 
 test('hero omits the old principles list, hero footer row and frosted copy blur', () => {
