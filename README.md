@@ -15,7 +15,10 @@ Static HTML source for [seros.dev](https://seros.dev), the public web presence f
 | `index.html`, `services.html`, `offerings.html`, `packages.html`, `toolkit.html`, `work.html`, `pricing.html`, `contact.html`, `ai.html` | Public pages for services, offerings, packages, toolkit, work, pricing, contact and AI disclosure |
 | `assets/styles.css` | The whole design system: tokens, type, components. The canonical palette |
 | `assets/site.js`, `assets/site-tools.js`, `assets/offerings.js`, `assets/package-builder.js`, `assets/contact-form.js` | Local UI, approval demonstration, offerings, package builder and contact form |
-| `assets/seros-hero.png`, `assets/icon-192.png`, `assets/icon-512.png` | Discobolus engraving and site icons |
+| `assets/seros-hero.png` | Discobolus engraving (legacy art, not the icon) |
+| `assets/favicon.svg` | Animated icon: ASCII temple from the hero, with a light sweep (CSS animation) |
+| `assets/icon-192.png`, `assets/icon-512.png`, `assets/apple-touch-icon.png`, `favicon.ico` | Static icon fallbacks rendered from the same temple art |
+| `tools/build-icons.py` | Rebuilds `assets/favicon.svg` and every static icon; run after icon changes |
 | `assets/og-card-2026-09.jpg` | 1200x630 social card. Rename it on change, because assets are cached as immutable |
 | `api/contact.mjs`, `cloudflare-worker.mjs`, `wrangler.toml` | Contact handler, Cloudflare Worker front door, routes and build |
 | `vercel.json` | Security headers, asset caching and legacy-path redirects |
@@ -56,7 +59,7 @@ Bump `styles.css?v=N` in every HTML file **and** in `tools/build.py` together. O
 
 ## Design system
 
-`assets/styles.css` (`:root`) is the source of truth, and `DESIGN.md` describes the intent. The current **Imperium** system uses a parchment ground (`#f4f0e6`), warm surfaces (`#ebe5d6`), navy ink (`#14223b`), navy accent (`#1b3b6f`), bronze rules and focus (`#845a1b`), and muted text (`#4f5a6b`). Headings and wordmark use self-hosted Cinzel; body copy, navigation and labels use self-hosted Plex Mono; ASCII panels use JetBrains Mono. The hero uses its local ASCII engraving as an interactive, rounded background that respects reduced motion; the Discobolus engraving remains the icon and original art. No stock photography, invented client proof or certifications. The header stays in document flow and every navigation route remains available on small screens.
+`assets/styles.css` (`:root`) is the source of truth, and `DESIGN.md` describes the intent. The current **Imperium** system uses a parchment ground (`#f4f0e6`), warm surfaces (`#ebe5d6`), navy ink (`#14223b`), navy accent (`#1b3b6f`), bronze rules and focus (`#845a1b`), and muted text (`#4f5a6b`). Headings and wordmark use self-hosted Cinzel; body copy, navigation and labels use self-hosted Plex Mono; ASCII panels use JetBrains Mono. The hero uses its local ASCII temple as an interactive, rounded background that respects reduced motion. The site icon is a vector ASCII temple in the same palette, with an animated light sweep in `assets/favicon.svg` and static PNG/ICO fallbacks for places that cannot animate. Rebuild icons with `python3 tools/build-icons.py`. No stock photography, invented client proof or certifications. The header stays in document flow and every navigation route remains available on small screens.
 
 ## Deploy
 

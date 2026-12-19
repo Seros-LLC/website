@@ -90,7 +90,9 @@ TEMPLATE = '''<!doctype html>
 <meta property="og:url" content="https://seros.dev/offerings">
 <meta property="og:image" content="https://seros.dev/assets/og-card-2026-09.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icon-192.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#f1f3f4" media="(prefers-color-scheme: light)">

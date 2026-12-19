@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Seros: animated ASCII temple">
+  <style>
+    .lit{opacity:0;stroke:#845a1b;animation:sweep 3.6s ease-in-out infinite}
+    .spark{opacity:.75;stroke:#845a1b;animation:twinkle 3.6s ease-in-out infinite}
+    @keyframes sweep{0%,100%{opacity:0}8%,24%{opacity:.95}40%{opacity:0}}
+    @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.lit{animation:none;opacity:0}.spark{animation:none;opacity:.75}}
+  </style>
+  <rect width="64" height="64" rx="14" fill="#f4f0e6"/>
+  <defs>
+    <clipPath id="roof-clip"><path d="M8.5 25 L32 10 L55.5 25 Z"/></clipPath>
+    <g id="roof">
+      <path d="M8.5 25 L32 10 L55.5 25 Z" fill="none" stroke-width="2.1"/>
+      <path d="M12 24 V11 M16 24 V11 M20 24 V11 M24 24 V11 M28 24 V11 M32 24 V11 M36 24 V11 M40 24 V11 M44 24 V11 M48 24 V11 M52 24 V11" clip-path="url(#roof-clip)" fill="none" stroke-width=".8" stroke-opacity=".45"/>
+    </g>
+    <g id="col">
+      <path d="M-3.5 32.5 V30.5 H3.5 V32.5" fill="none" stroke-width="1.9"/>
+      <path d="M-1.4 33 V44 M1.4 33 V44" fill="none" stroke-width="1.9"/>
+      <path d="M0 33.5 V43.8" fill="none" stroke-width=".7" stroke-opacity=".35"/>
+      <path d="M-3.5 44.5 V47 H3.5 V44.5" fill="none" stroke-width="1.9"/>
+    </g>
+    <g id="steps">
+      <path d="M9 48.5 V50.5 H55 V48.5" fill="none" stroke-width="1.9"/>
+      <path d="M8 51.5 V53.2 H56 V51.5" fill="none" stroke-width="1.9"/>
+      <path d="M7 54.2 V56 H57 V54.2" fill="none" stroke-width="1.9"/>
+    </g>
+    <path id="wave" d="M7 59.5 q1.56 -1.8 3.125 0 t3.125 0 q1.56 -1.8 3.125 0 t3.125 0 q1.56 -1.8 3.125 0 t3.125 0 q1.56 -1.8 3.125 0 t3.125 0 q1.56 -1.8 3.125 0 t3.125 0 q1.56 -1.8 3.125 0 t3.125 0 q1.56 -1.8 3.125 0 t3.125 0 q1.56 -1.8 3.125 0 t3.125 0" fill="none" stroke="#845a1b" stroke-width="1.9"/>
+  </defs>
+  <g stroke="#14223b">
+    <use href="#roof" xlink:href="#roof"/>
+    <rect x="8.5" y="25.5" width="47" height="3" fill="none" stroke-width="1.9"/>
+    <use href="#col" xlink:href="#col" x="13" y="0"/>
+    <use href="#col" xlink:href="#col" x="20.6" y="0"/>
+    <use href="#col" xlink:href="#col" x="28.2" y="0"/>
+    <use href="#col" xlink:href="#col" x="35.8" y="0"/>
+    <use href="#col" xlink:href="#col" x="43.4" y="0"/>
+    <use href="#col" xlink:href="#col" x="51" y="0"/>
+    <use href="#steps" xlink:href="#steps"/>
+  </g>
+  <use href="#wave" xlink:href="#wave"/>
+  <g stroke="#845a1b">
+    <use href="#roof" xlink:href="#roof" class="lit" style="animation-delay:0.15s"/>
+    <rect x="8.5" y="25.5" width="47" height="3" fill="none" stroke-width="1.9" class="lit" style="animation-delay:0.25s"/>
+    <use href="#col" xlink:href="#col" x="13" y="0" class="lit" style="animation-delay:0.30s"/>
+    <use href="#col" xlink:href="#col" x="20.6" y="0" class="lit" style="animation-delay:0.40s"/>
+    <use href="#col" xlink:href="#col" x="28.2" y="0" class="lit" style="animation-delay:0.50s"/>
+    <use href="#col" xlink:href="#col" x="35.8" y="0" class="lit" style="animation-delay:0.60s"/>
+    <use href="#col" xlink:href="#col" x="43.4" y="0" class="lit" style="animation-delay:0.70s"/>
+    <use href="#col" xlink:href="#col" x="51" y="0" class="lit" style="animation-delay:0.80s"/>
+    <use href="#steps" xlink:href="#steps" class="lit" style="animation-delay:0.90s"/>
+  </g>
+  <g fill="none" stroke-width="1.5">
+    <path class="spark" d="M50 13.4 V16.6 M48.4 15 H51.6" style="animation-delay:0.10s"/>
+    <path class="spark" d="M14.5 13.5 V15.5 M13.5 14.5 H15.5" style="animation-delay:1.20s"/>
+    <path class="spark" d="M57.5 37 V39 M56.5 38 H58.5" style="animation-delay:2.10s"/>
+  </g>
+</svg>
