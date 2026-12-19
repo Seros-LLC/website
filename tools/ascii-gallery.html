@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seros ASCII atelier — local preview</title>
+<style>
+  :root{--bg:#f4f0e6;--surface:#ebe5d6;--ink:#14223b;--muted:#4f5a6b;--accent:#1b3b6f;--bronze:#845a1b;--line:#cfc6b2;
+    --ascii:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ascii);line-height:1.6}
+  header,main{max-width:1120px;margin:0 auto;padding:28px 24px}
+  header{border-bottom:1px solid var(--line)}
+  h1{font-size:22px;letter-spacing:.14em;margin:0 0 4px}
+  header p{margin:0;color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;margin-top:24px}
+  .piece{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:hidden}
+  .piece h2{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);margin:0 0 2px}
+  .piece small{display:block;color:var(--muted);font-size:11px;margin-bottom:10px}
+  pre.ascii{font-family:var(--ascii);font-size:11.5px;line-height:1.12;margin:0;white-space:pre;overflow-x:auto;user-select:none;color:var(--ink)}
+  .ascii .a0{color:var(--line)}
+  .ascii .a1{color:var(--accent)}
+  .ascii .a2{color:var(--bronze)}
+  footer{max-width:1120px;margin:0 auto;padding:0 24px 36px;color:var(--muted);font-size:12px}
+  code{color:var(--bronze)}
+</style>
+</head>
+<body>
+<header>
+  <h1>SEROS / ASCII ATELIER</h1>
+  <p>Local preview only. Eleven original animated pieces from <code>assets/ascii-anim.js</code>. Motion stops for reduced motion and hidden tabs.</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="piece"><h2>I / Laurel</h2><small>laurel · 47×17</small><pre class="ascii" data-ascii-anim="laurel" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>II / Aqueduct</h2><small>aqueduct · 61×14</small><pre class="ascii" data-ascii-anim="aqueduct" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>III / Hourglass</h2><small>hourglass · 35×15</small><pre class="ascii" data-ascii-anim="hourglass" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>IV / Armillary</h2><small>armillary · 45×17</small><pre class="ascii" data-ascii-anim="armillary" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>V / Torch</h2><small>torch · 35×17</small><pre class="ascii" data-ascii-anim="torch" data-fps="12" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>VI / Galley</h2><small>galley · 63×15</small><pre class="ascii" data-ascii-anim="galley" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>VII / Fountain</h2><small>fountain · 45×17</small><pre class="ascii" data-ascii-anim="fountain" data-fps="12" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>VIII / Eclipse</h2><small>eclipse · 49×17</small><pre class="ascii" data-ascii-anim="eclipse" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>IX / Pharos</h2><small>pharos · 49×17</small><pre class="ascii" data-ascii-anim="pharos" data-fps="12" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>X / Aquila</h2><small>aquila · 47×17</small><pre class="ascii" data-ascii-anim="aquila" data-fps="12" aria-hidden="true"></pre></section>
+    <section class="piece"><h2>XI / Inscription</h2><small>inscription · 43×13</small><pre class="ascii" data-ascii-anim="inscription" aria-hidden="true"></pre></section>
+  </div>
+</main>
+<footer>
+  <p>Terminal: <code>python3 tools/ascii_art.py</code>, <code>--once inscription</code>, or <code>--list</code>. Web: add <code>&lt;pre class="ascii" data-ascii-anim="inscription" aria-hidden="true"&gt;&lt;/pre&gt;</code> and load <code>assets/ascii-anim.js</code>. Terminal output honors <code>NO_COLOR</code>.</p>
+</footer>
+<script src="../assets/ascii-anim.js"></script>
+</body>
+</html>
